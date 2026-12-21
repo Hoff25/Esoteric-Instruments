@@ -2,7 +2,9 @@
 
 For Anarchist, follow its [Linux cross-build instructions](Source/Anarchist-0.3.1/README.md). It does not use JUCE.
 
-For the browser editions, use Node.js 24 in the matching Source/Browser folder. Run `node deck/build.mjs` for RIFT (out/Rift-0.1.0.html) or `node web/build.mjs` for Virtualtribe (web/dist/index.html). Neither needs npm dependencies.
+For MUTANT, follow the [Windows, browser and ATtiny85 instructions](Source/MUTANT-0.1.0/BUILD.md). Both players use the same source and sound bank. The browser build needs Python 3.
+
+For the RIFT and Virtualtribe browser editions, use Node.js 24 in the matching Source/Browser folder. Run `node deck/build.mjs` for RIFT (out/Rift-0.1.0.html) or `node web/build.mjs` for Virtualtribe (web/dist/index.html). Neither needs npm dependencies.
 
 Use a short checkout path, Windows x64, CMake 3.25 or newer and Visual Studio 2026 with C++ desktop tools. Select the Code link for your download. Each folder is an independent project. Extract the included JUCE archive and rename its inner folder to JUCE. Place that folder so JUCE/CMakeLists.txt is at the location below, relative to the selected source directory.
 

@@ -1,6 +1,6 @@
 # Esoteric Instruments · Latest devices
 
-[**Download all 15 builds in one ZIP**](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r2/Esoteric-Instruments-Devices.zip) · [Source and licences](../Source) · [Older versions](../README.md)
+[**Download all 17 builds in one ZIP**](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r3/Esoteric-Instruments-Devices.zip) · [Source and licences](../Source) · [Older versions](../README.md)
 
 Extract the ZIP first. Start at low volume. For individual downloads, choose a version below.
 
@@ -13,6 +13,7 @@ Extract the ZIP first. Start at low volume. For individual downloads, choose a v
 | EMX Study | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/EMX-Study-0.1.0-Standalone.zip) | — | 
 | Esoteric Step 0 | [0.0.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Esoteric-Step-0-0.0.1-VST3.zip) | [0.0.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Esoteric-Step-0-0.0.1-Standalone.zip) | — | 
 | Feedback Matrix | — | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Feedback-Matrix-0.1.1-Standalone.zip) | — | 
+| MUTANT | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/MUTANT-0.1.0-Standalone.zip) | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/MUTANT-0.1.0.html) |
 | Percussion Lab | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Percussion-Lab-0.4.1-VST3.zip) | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Percussion-Lab-0.4.1-Standalone.zip) | — | 
 | RIFT | — | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/RIFT-0.1.0.html) | 
 | Tribalist | — | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Tribalist-0.4.1-Standalone.zip) | — | 
@@ -21,6 +22,8 @@ Extract the ZIP first. Start at low volume. For individual downloads, choose a v
 ### Quick start
 
 - **Anarchist** · Open Anarchist.exe at low volume. Press PWR to hear the drone and Esc to mute. [Source and build notes](../Source/Anarchist-0.3.1) are included. The original project specifies no licence.
+
+- **MUTANT** · At low volume, press Space to trigger, L to loop and Esc to stop. [Both players and source](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r3/MUTANT-0.1.0.zip) · [150 BPM demo](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r3/MUTANT-150-BPM.wav) · [CC BY-NC-SA credits](../Source/MUTANT-0.1.0/CREDITS.md)
 
 - **VST** · Windows x64. Keep each .vst3 folder intact in your host’s VST3 location and rescan. Install one version per device.
 - **Stand Alone** · Windows x64. Open the .exe in its own folder. These builds are unsigned. Try Tribalist or Animalist with Space for playback and F1 for lessons.

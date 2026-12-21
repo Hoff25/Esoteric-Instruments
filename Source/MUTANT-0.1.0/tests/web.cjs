@@ -1,0 +1,46 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');
+(async()=>{
+ const browser=await chromium.launch({executablePath:"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",headless:true,args:['--disable-background-networking','--mute-audio','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+ try{
+ const page=await browser.newPage({viewport:{width:1240,height:840}});
+ const errors=[];page.on('pageerror',err=>{errors.push(err.message);console.log(err.stack)});
+ await page.goto(pathToFileURL(path.resolve('playtests/2026-12-21/Mutant.html')).href);
+ await page.waitForTimeout(300);
+ await page.screenshot({path:'build/panel.png'});
+ assert.deepEqual(errors,[]);
+ assert.ok(await page.evaluate(()=>document.querySelector("script").textContent.includes("GMØ   /   MSG     •")));
+ let bbox=await page.locator('canvas').boundingBox();
+ const tap=(x,y)=>page.mouse.click(bbox.x+x*bbox.width/1040,bbox.y+y*bbox.height/680);
+ const state=()=>page.evaluate(()=>({p,pos,flash,locked,audio:context?.state,warning:document.getElementById("warning").textContent}));
+ console.log('Initial',await state());
+ await tap(900,554);await page.waitForFunction(()=>pos>0||audioFailed,null,{timeout:3500});console.log('Triggered',await state());
+ assert.equal((await state()).audio,'running');assert.ok((await state()).pos>0);
+ await page.waitForTimeout(1100);assert.equal((await state()).pos,-1);
+ await tap(206,179);await page.keyboard.press('Space');await page.waitForTimeout(130);
+ assert.equal((await state()).p.bank,1);assert.equal((await state()).p.loop,1);assert.ok((await state()).pos>=0);
+ await tap(345,180);assert.equal((await state()).p.bank,2);
+ await page.mouse.move(bbox.x+448*bbox.width/1040,bbox.y+337*bbox.height/680);
+ await page.mouse.down();await page.mouse.move(bbox.x+448*bbox.width/1040,bbox.y+230*bbox.height/680,{steps:10});await page.mouse.up();
+ assert.ok((await state()).p.head>500);
+ await page.mouse.dblclick(bbox.x+448*bbox.width/1040,bbox.y+337*bbox.height/680);
+ assert.equal((await state()).p.head,0);
+ await tap(223,525);await tap(450,589);await page.waitForTimeout(380);
+ assert.equal((await state()).p.run,1);assert.ok((await state()).pos>=0);
+ await tap(480,528);await tap(450,588);await page.waitForTimeout(800);
+ console.log('Synthetic Edge audio input',await state());
+ assert.equal((await state()).locked,true);assert.equal((await state()).p.source,3);assert.equal((await state()).p.run,1);assert.ok(await page.evaluate(()=>!!stream&&stream.active));
+ await page.keyboard.press('Escape');await page.waitForTimeout(140);assert.equal((await state()).pos,-1);assert.equal(await page.evaluate(()=>!!stream),false);
+ await page.evaluate(()=>{Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>({inputs:new Map([['input',{state:'connected',id:'input',close(){}}]])})})});
+ await tap(377,525);await tap(450,589);await page.waitForTimeout(100);
+ await page.evaluate(()=>{for(const n of [250,248]) port.onmidimessage({data:[n]})});await page.waitForTimeout(140);
+ assert.equal((await state()).locked,true);assert.ok((await state()).pos>=0);
+ await page.evaluate(()=>port.onmidimessage({data:[252]}));await page.waitForTimeout(150);assert.equal((await state()).pos,-1);
+ await page.evaluate(()=>{for(const n of [250,248]) port.onmidimessage({data:[n]})});await page.waitForTimeout(140);assert.ok((await state()).pos>=0);
+ await page.evaluate(()=>port.onmidimessage({data:[255]}));await page.waitForTimeout(140);
+ assert.equal((await state()).pos,-1,"MIDI System Reset must stop a browser loop");
+ console.log("PASS browser MIDI System Reset");
+ await tap(746,541);await page.keyboard.press('i');assert.equal(await page.locator('dialog').isVisible(),true);await page.keyboard.press('Escape');
+ assert.deepEqual(errors,[]);
+ console.log('PASS local file UI, AudioWorklet, shot, loop, internal, fake capture, synthetic MIDI transport, stop and help');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
