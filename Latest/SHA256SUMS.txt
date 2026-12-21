@@ -2,6 +2,7 @@ ccdc1c4d62a1da6ab9222aa38b9150712e74811acfcb338066c5bbd720772b4a  VST/ACID-CORE-
 3916fac436889d5698e5122cfe87a67857ee8a941d1e4816c1849ce22bc54543  VST/Esoteric-Step-0-0.0.1-VST3.zip
 7ab7254e187e7d5df5e8b1a022b3df5d62ed355103392d0c91883effcb8756eb  VST/Percussion-Lab-0.4.1-VST3.zip
 fd5f8cc021ac1e0fc4736ecd2113f86f98f7128ee0725af622bab9d02c939018  Stand Alone/ACID-CORE-0.3.2-Standalone.zip
+04fcc08c89a3cf72f0c5c7bcb6f95f9c822fb3d1115379f732bdc687b7381513  Stand Alone/Anarchist-0.3.1-Standalone.zip
 45a6521fbaa80ccb4d99ffbd6dce261891f1541ce27ab445e573cdae4105fe05  Stand Alone/Animalist-0.4.1-Standalone.zip
 5f870d5e50ca3dc877d4a4ea3fe4f579886b41f4b722d9c0b208c9bb3e149c85  Stand Alone/Callsign-0.0.1-Speech-Standalone.zip
 bfa9a673711b4fc7acdd0e2b6f95757a0e2b03512b1fda0b8659256e46b27424  Stand Alone/EMX-Study-0.1.0-Standalone.zip

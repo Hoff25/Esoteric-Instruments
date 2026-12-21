@@ -1,12 +1,13 @@
 # Esoteric Instruments · Latest devices
 
-[**Download all 14 builds in one ZIP**](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21/Esoteric-Instruments-Devices.zip) · [Source and licences](../Source) · [Older versions](../README.md)
+[**Download all 15 builds in one ZIP**](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r2/Esoteric-Instruments-Devices.zip) · [Source and licences](../Source) · [Older versions](../README.md)
 
 Extract the ZIP first. Start at low volume. For individual downloads, choose a version below.
 
 | Device | [VST](VST) | [Stand Alone](Stand%20Alone) | [Browser](Browser) |
 |---|---|---|---|
 | ACID CORE | [0.3.2](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/ACID-CORE-0.3.2-VST3.zip) | [0.3.2](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/ACID-CORE-0.3.2-Standalone.zip) | — | 
+| Anarchist | — | [0.3.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Anarchist-0.3.1-Standalone.zip) | — |
 | Animalist | — | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Animalist-0.4.1-Standalone.zip) | — | 
 | Callsign | — | [0.0.1 Speech](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Callsign-0.0.1-Speech-Standalone.zip) | — | 
 | EMX Study | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/EMX-Study-0.1.0-Standalone.zip) | — | 
@@ -18,6 +19,8 @@ Extract the ZIP first. Start at low volume. For individual downloads, choose a v
 | Virtualtribe | — | [0.4.0 Prototype](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Virtualtribe-0.4.0-Prototype-Standalone.zip) | [0.3.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Virtualtribe-0.3.1.html) | 
 
 ### Quick start
+
+- **Anarchist** · Open Anarchist.exe at low volume. Press PWR to hear the drone and Esc to mute. [Source and build notes](../Source/Anarchist-0.3.1) are included. The original project specifies no licence.
 
 - **VST** · Windows x64. Keep each .vst3 folder intact in your host’s VST3 location and rescan. Install one version per device.
 - **Stand Alone** · Windows x64. Open the .exe in its own folder. These builds are unsigned. Try Tribalist or Animalist with Space for playback and F1 for lessons.

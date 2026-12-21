@@ -1,8 +1,8 @@
 # Esoteric Instruments
 
-**[Latest devices by format](Latest)** · Windows VST3, standalone apps and offline browser players. [Download the three folders together](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21/Esoteric-Instruments-Devices.zip).
+**[Latest devices by format](Latest)** · Windows VST3, standalone apps and offline browser players. [Download the three folders together](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r2/Esoteric-Instruments-Devices.zip).
 
-Nine instruments and effects for Windows x64. This archive contains 30 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
+Ten instruments and effects for Windows x64. This archive contains 31 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
 
 **Try a groove** · Download Tribalist 0.4.1 below, extract the ZIP, turn the volume down and open Tribalist.exe. Press Space to play and F1 for lessons. Animalist 0.4.1 uses the same keys for its voice experiments.
 
@@ -22,6 +22,7 @@ Nine instruments and effects for Windows x64. This archive contains 30 standalon
 | ACID CORE | 0.3.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.0-VST3.zip) | [Code](Source/ACID-CORE-0.3.0) |
 | ACID CORE | 0.3.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.1-VST3.zip) | [Code](Source/ACID-CORE-0.3.1) |
 | ACID CORE | 0.3.2 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.2-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.2-VST3.zip) | [Code](Source/ACID-CORE-0.3.2) |
+| Anarchist | 0.3.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Anarchist-0.3.1-Standalone.zip) | — | [Code](Source/Anarchist-0.3.1) |
 | Animalist | 0.4.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Animalist-0.4.1-Standalone.zip) | — | [Code](Source/Animalist-0.4.1) |
 | Callsign | 0.0.1 Speech | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Callsign-0.0.1-Speech-Standalone.zip) | — | [Code](Source/Callsign-0.0.1-Speech) |
 | EMX Study | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/EMX-Study-0.1.0-Standalone.zip) | — | [Code](Source/EMX-Study-0.1.0) |
@@ -56,4 +57,4 @@ Nine instruments and effects for Windows x64. This archive contains 30 standalon
 
 ## Source and licences
 
-The applications are distributed under [AGPL version 3 only](Licenses/AGPL-3.0.md). Individual components retain their own licences, including MIT where marked. See [third-party notices](Licenses), the [JUCE source archive](Source/JUCE-9.0.6.zip) and [build instructions](BUILD.md). The source snapshots omit development history and private records. On 21 December 2026 identifying details were removed from test comments. The program binaries are unchanged.
+[Anarchist](https://github.com/Cult-of-23/Anarchist) is included as supplied. Its repository specifies no licence. The other applications are distributed under [AGPL version 3 only](Licenses/AGPL-3.0.md). Individual components retain their own licences, including MIT where marked. See [third-party notices](Licenses), the [JUCE source archive](Source/JUCE-9.0.6.zip) and [build instructions](BUILD.md). The source snapshots omit development history and private records. On 21 December 2026 identifying details were removed from test comments. The program binaries are unchanged.
