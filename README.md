@@ -1,5 +1,7 @@
 # Esoteric Instruments
 
+**[Latest devices by format](Latest)** · Windows VST3, standalone apps and offline browser players. [Download the three folders together](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21/Esoteric-Instruments-Devices.zip).
+
 Nine instruments and effects for Windows x64. This archive contains 30 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
 
 **Try a groove** · Download Tribalist 0.4.1 below, extract the ZIP, turn the volume down and open Tribalist.exe. Press Space to play and F1 for lessons. Animalist 0.4.1 uses the same keys for its voice experiments.

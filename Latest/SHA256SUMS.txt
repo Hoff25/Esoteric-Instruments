@@ -1,0 +1,14 @@
+ccdc1c4d62a1da6ab9222aa38b9150712e74811acfcb338066c5bbd720772b4a  VST/ACID-CORE-0.3.2-VST3.zip
+3916fac436889d5698e5122cfe87a67857ee8a941d1e4816c1849ce22bc54543  VST/Esoteric-Step-0-0.0.1-VST3.zip
+7ab7254e187e7d5df5e8b1a022b3df5d62ed355103392d0c91883effcb8756eb  VST/Percussion-Lab-0.4.1-VST3.zip
+fd5f8cc021ac1e0fc4736ecd2113f86f98f7128ee0725af622bab9d02c939018  Stand Alone/ACID-CORE-0.3.2-Standalone.zip
+45a6521fbaa80ccb4d99ffbd6dce261891f1541ce27ab445e573cdae4105fe05  Stand Alone/Animalist-0.4.1-Standalone.zip
+5f870d5e50ca3dc877d4a4ea3fe4f579886b41f4b722d9c0b208c9bb3e149c85  Stand Alone/Callsign-0.0.1-Speech-Standalone.zip
+bfa9a673711b4fc7acdd0e2b6f95757a0e2b03512b1fda0b8659256e46b27424  Stand Alone/EMX-Study-0.1.0-Standalone.zip
+24d5e305791e9ede4ff67936f5741cd63c35dbd59d652a9d49e88d70a55e907e  Stand Alone/Esoteric-Step-0-0.0.1-Standalone.zip
+9ec8c45b303883167c4f5e857f05ea63cb334118a9bbf2e17789567daa0e2d2f  Stand Alone/Feedback-Matrix-0.1.1-Standalone.zip
+8bbed5e7cf667c8d635374b18bd5cd0c3529063b084a59c7f090be73dd6cbf15  Stand Alone/Percussion-Lab-0.4.1-Standalone.zip
+84ecb97bb6f9add2bc202bd82dd2d808a9203d3133e84eb24ef6febbce5c0f28  Stand Alone/Tribalist-0.4.1-Standalone.zip
+3fe852f5fc1fd477a4593ef801fd7aacad3a7ab17f24357e17a918c466519cd0  Stand Alone/Virtualtribe-0.4.0-Prototype-Standalone.zip
+2850c3cac14859f51074566d8ee979c99ec280616e08a3e0d657878c2618e7c0  Browser/RIFT-0.1.0.html
+bffd5544c9d32087f6e188bd9940541c7312cbb723086b9cb360e109a2f449ab  Browser/Virtualtribe-0.3.1.html

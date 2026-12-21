@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIFT 0.1.0 · Esoteric Instruments</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<main id="deck">
+<header>
+ <div id="brand"><svg viewBox="0 0 52 42" aria-hidden="true"><path fill="currentColor" d="M1 34 14 5h8L9 34zm12 0L26 5h8L21 34zm12 0L38 5h12L37 34h-8l9-20-10 20z"/></svg><strong>RIFT</strong></div>
+ <div class="vr"></div>
+ <div class="patch"><small>ESOTERIC INSTRUMENTS</small><button id="title" data-act="files" title="Sets, samples and files">Pressure line</button></div>
+ <div class="transport"><button class="play" id="play" data-act="play" title="Play or stop · Space"><i data-icon="play"></i> <span>Play</span></button><button id="stop" data-act="stop" title="Stop and clear tails · Esc" aria-label="Stop"><i data-icon="stop"></i></button><button id="rec" data-act="record" title="Record a live take to WAV" aria-label="Record live WAV"><span></span></button></div>
+ <div id="clock"><div><input id="tempo" type="number" min="80" max="220" value="156" aria-label="Tempo"><button data-act="tap" title="Tap tempo">BPM</button></div><b id="position">01.01</b></div>
+ <div class="master"><small><span class="lit"></span> MANUAL <span id="audioStatus">READY</span></small><div class="volume"><i data-icon="vol"></i><input id="volume" aria-label="Master volume" min="0" max="100" type="range"><meter id="meter" min="0" max="1" value="0"></meter></div></div>
+ <div class="utils"><button data-act="files" title="Sets, save and export" aria-label="Files"><i data-icon="files"></i></button><button data-act="help" title="Playing guide and shortcuts" aria-label="Help"><i data-icon="help"></i></button></div>
+</header>
+<section class="scenes">
+ <div class="sectionLabel"><small>SCENES</small><span id="clockHint">Next bar</span></div>
+ <div id="scenes"></div>
+ <button data-act="chain" id="chain" title="Play the eight scenes in sequence · C"><i data-icon="chain"></i>Chain</button>
+ <button data-act="arrange" aria-label="Edit scene sequence" title="Edit bars, names and copy scenes"><i data-icon="edit"></i></button>
+</section>
+<section id="sequencer">
+ <div id="gridTools">
+  <strong>Sequencer</strong><span class="vr"></span>
+  <div class="group" id="brushes"><button data-tool="0" class="active">Step</button><button data-tool="1">Accent</button><button data-tool="2">Slide</button><button data-tool="3">Edit</button></div>
+  <div class="spacer"></div><label class="swing">Swing <input id="swing" type="number" aria-label="Swing percent" min="50" max="75" value="51">%</label>
+  <button data-act="pages" class="sub" id="pageTitle" title="Show the playing page">Page 1</button>
+  <div class="group"><button data-act="prev" title="Previous 16 steps" aria-label="Previous page">‹</button><button data-act="next" title="Next 16 steps" aria-label="Next page">›</button></div>
+  <button data-act="undo" aria-label="Undo" title="Undo last edit · Ctrl Z"><i data-icon="undo"></i></button>
+ </div>
+ <div class="stepScroll"><div id="matrix"></div></div>
+ <div id="lineTools"></div>
+</section>
+<div class="under">
+ <section id="editor">
+  <div class="tabs"><span id="selected"></span><div class="spacer"></div>
+   <button data-tab="0">Sound</button><button data-tab="1">Mod</button><button data-tab="2">Insert</button><button data-tab="3">Motion</button><button data-tab="4">FX rack</button>
+  </div>
+  <div id="surface"></div>
+ </section>
+ <section id="live">
+  <div class="tabs"><strong>Performance</strong><div class="spacer"></div><button data-act="mark" title="Remember this set and mix">Snapshot</button><button data-act="restore" id="back" title="Restore the snapshot · R">Recall</button></div>
+  <div class="liveRow"><div id="macros"></div><div class="gestures">
+   <button id="low" data-act="low" title="Cut kick and bass now. Tap again to bring them back on the next bar"><span>Cut lows</span><kbd>B</kbd></button>
+   <button id="roll" data-hold="roll" title="Hold to roll the snare"><span>Snare roll</span><kbd>F</kbd></button>
+   <button id="echo" data-hold="echo" title="Hold to send the mix into tape echo"><span>Echo throw</span><kbd>E</kbd></button>
+  </div></div>
+ </section>
+</div>
+<footer><span id="message" role="status">Space to play · Right-click a step for note, gate and repeats.</span><span id="version">RIFT &nbsp; / &nbsp; 0.1.0</span></footer>
+</main>
+<dialog id="dialog"><div id="dialogBody"></div></dialog>
+<input id="loadFile" type="file" accept=".rift,.json" hidden><input id="sampleFile" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac" hidden>
+<!--SCRIPTS-->
+</body></html>

@@ -1,0 +1,26 @@
+# Esoteric Instruments · Latest devices
+
+[**Download all 14 builds in one ZIP**](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21/Esoteric-Instruments-Devices.zip) · [Source and licences](../Source) · [Older versions](../README.md)
+
+Extract the ZIP first. Start at low volume. For individual downloads, choose a version below.
+
+| Device | [VST](VST) | [Stand Alone](Stand%20Alone) | [Browser](Browser) |
+|---|---|---|---|
+| ACID CORE | [0.3.2](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/ACID-CORE-0.3.2-VST3.zip) | [0.3.2](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/ACID-CORE-0.3.2-Standalone.zip) | — | 
+| Animalist | — | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Animalist-0.4.1-Standalone.zip) | — | 
+| Callsign | — | [0.0.1 Speech](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Callsign-0.0.1-Speech-Standalone.zip) | — | 
+| EMX Study | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/EMX-Study-0.1.0-Standalone.zip) | — | 
+| Esoteric Step 0 | [0.0.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Esoteric-Step-0-0.0.1-VST3.zip) | [0.0.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Esoteric-Step-0-0.0.1-Standalone.zip) | — | 
+| Feedback Matrix | — | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Feedback-Matrix-0.1.1-Standalone.zip) | — | 
+| Percussion Lab | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Percussion-Lab-0.4.1-VST3.zip) | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Percussion-Lab-0.4.1-Standalone.zip) | — | 
+| RIFT | — | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/RIFT-0.1.0.html) | 
+| Tribalist | — | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Tribalist-0.4.1-Standalone.zip) | — | 
+| Virtualtribe | — | [0.4.0 Prototype](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Virtualtribe-0.4.0-Prototype-Standalone.zip) | [0.3.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Virtualtribe-0.3.1.html) | 
+
+### Quick start
+
+- **VST** · Windows x64. Keep each .vst3 folder intact in your host’s VST3 location and rescan. Install one version per device.
+- **Stand Alone** · Windows x64. Open the .exe in its own folder. These builds are unsigned. Try Tribalist or Animalist with Space for playback and F1 for lessons.
+- **Browser** · Download the HTML file and open it locally in Chrome or Edge. Try Play in RIFT or Space in Virtualtribe. No server is needed.
+
+This selection uses the newest shareable build per format. Callsign’s later sample builds are excluded pending audio clearance. Esoteric Step 0 is an audio test. [Build instructions](../BUILD.md) · [AGPLv3](../Licenses/AGPL-3.0.md) · [File checksums](SHA256SUMS.txt)

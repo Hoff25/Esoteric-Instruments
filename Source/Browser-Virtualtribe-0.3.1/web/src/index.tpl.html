@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101619"><meta name="description" content="Six-part groovebox with independent track lengths, two patterns, sample import and generative call and response.">
+<title>Virtualtribe • Cult of 23</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='8' fill='%23192227'/%3E%3Cpath d='M6 9h6l6 17 6-17h6L21 33h-6zM33 9h5l-9 24h-5z' fill='%237af2cb'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h12l5 5v13H3V3h1M7 3v6h9V3M7 21v-8h10v8"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M3 14v6h18v-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.4v17.2L21 12z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1" stroke="none" fill="currentColor"/></symbol>
+<symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" stroke="none" fill="currentColor"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v14"/><path fill="currentColor" stroke="none" d="M19 4v16L6 12z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM4 11h16"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11c6-11 20-5 17 5a8 8 0 0 1-12 4"/></symbol>
+</defs></svg>
+<main id="deck" aria-label="Virtualtribe groovebox">
+<header>
+<div class="identity"><svg width="48" height="35" viewBox="0 0 50 34" aria-hidden="true"><path fill="currentColor" d="M0 2h9l7 20 8-20h9L20 32h-9ZM37 2h10L34 32H24Z"/></svg><h1>VIRTUALTRIBE</h1></div>
+<div class="files"><button id="title" data-do="session" title="Session and presets"><svg><use href="#i-folder"/></svg><span id="sessionName">After 16</span><svg class="tiny"><use href="#i-chevron"/></svg></button><button data-do="save" aria-label="Save session" title="Save session"><svg><use href="#i-save"/></svg></button><button data-do="export" title="Export audio" aria-label="Export audio"><svg><use href="#i-up"/></svg></button></div>
+<div class="headright"><button data-do="audio" class="bare" id="audioState"><svg><use href="#i-headphones"/></svg><span>Audio</span></button><button data-do="menu" id="menu" aria-label="Open menu" title="Menu · F10"><svg><use href="#i-menu"/></svg></button></div>
+</header>
+<section class="transport rail" aria-label="Transport">
+<div class="actions"><button id="play" data-do="play" title="Start · Space"><svg><use href="#i-play"/></svg>Play</button><button data-do="stop" aria-label="Stop" title="Stop · Esc"><svg><use href="#i-stop"/></svg></button><button data-do="reset" aria-label="Reset to first step" title="Reset to first step"><svg><use href="#i-reset"/></svg></button><button id="rec" data-do="rec" title="Record S1 cutoff"><svg><use href="#i-rec"/></svg><span>Rec</span></button></div>
+<div id="tempo"></div>
+<div class="patterns"><span class="micro">Pattern</span><button data-do="slot" data-v="0">A</button><button data-do="slot" data-v="1">B</button><button data-do="land" title="Align all tracks at the start of the next bar" id="land">Land</button></div>
+<div class="clock" aria-label="Master clock"><div><span class="micro" id="clockLabel">Stopped</span><strong id="counter">001.01</strong></div><div id="lamps"></div></div>
+<button data-do="gen" id="gen" title="Manual / generation mode" aria-label="Generative mode" aria-pressed="false"><i></i><span>Manual</span></button>
+</section>
+<div class="middle"><section class="channels" aria-label="Parts" id="mixer"></section>
+<section class="controls" aria-label="Selected part"><nav id="tabs" aria-label="Edit pages"></nav><div id="edit"></div></section></div>
+<section class="sequence" aria-label="Step sequencer"><div id="strip"></div><div id="pads"></div></section>
+<footer><span id="tip" role="status">Choose a part and tap a step. Space plays or stops.</span><span class="credits">CULT OF 23 <b>/</b> 0.3.1 <b>WEB</b></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading"></dialog>
+<input type="file" id="openFile" accept=".emxstudy" hidden><input type="file" id="sampleFile" accept=".wav,audio/wav" hidden>
+<noscript>Virtualtribe needs JavaScript and Web Audio. Open this page in a current desktop browser.</noscript>
+<!--SCRIPTS-->
+</body></html>
