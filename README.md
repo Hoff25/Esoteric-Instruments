@@ -1,0 +1,57 @@
+# Esoteric Instruments
+
+Nine instruments and effects for Windows x64. This archive contains 30 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
+
+**Try a groove** · Download Tribalist 0.4.1 below, extract the ZIP, turn the volume down and open Tribalist.exe. Press Space to play and F1 for lessons. Animalist 0.4.1 uses the same keys for its voice experiments.
+
+**For a DAW** · Extract the ZIP and keep the entire .vst3 folder together. Put it in a VST3 location scanned by your host and rescan. Keep one version per instrument installed at a time. Older versions can share plug-in IDs and standalone settings. Back up your work before switching.
+
+**For the full collection** · Choose Code → Download ZIP. For individual downloads use the table. [Checksums](Checksums.csv) cover the ZIPs and the programs inside. These historical builds have different feature sets and have not all been tested in a live host.
+
+| Instrument | Version | Standalone | VST3 | Source |
+|---|---|---|---|---|
+| ACID CORE | 0.1.2 Live Edit | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.1.2-Live-Edit-Standalone.zip) | — | [Code](Source/ACID-CORE-0.1.2-Live-Edit) |
+| ACID CORE | 0.1.2 Pattern Player | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.1.2-Pattern-Player-Standalone.zip) | — | [Code](Source/ACID-CORE-0.1.2-Pattern-Player) |
+| ACID CORE | 0.2.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.2.0-Standalone.zip) | — | [Code](Source/ACID-CORE-0.2.0) |
+| ACID CORE | 0.2.1 | — | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.2.1-VST3.zip) | [Code](Source/ACID-CORE-0.2.1) |
+| ACID CORE | 0.2.1 T2 | — | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.2.1-T2-VST3.zip) | [Code](Source/ACID-CORE-0.2.1-T2) |
+| ACID CORE | 0.2.2 | — | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.2.2-VST3.zip) | [Code](Source/ACID-CORE-0.2.2) |
+| ACID CORE | 0.2.2 First Groove | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.2.2-First-Groove-Standalone.zip) | — | [Code](Source/ACID-CORE-0.2.2-First-Groove) |
+| ACID CORE | 0.3.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.0-VST3.zip) | [Code](Source/ACID-CORE-0.3.0) |
+| ACID CORE | 0.3.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.1-VST3.zip) | [Code](Source/ACID-CORE-0.3.1) |
+| ACID CORE | 0.3.2 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.2-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.2-VST3.zip) | [Code](Source/ACID-CORE-0.3.2) |
+| Animalist | 0.4.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Animalist-0.4.1-Standalone.zip) | — | [Code](Source/Animalist-0.4.1) |
+| Callsign | 0.0.1 Speech | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Callsign-0.0.1-Speech-Standalone.zip) | — | [Code](Source/Callsign-0.0.1-Speech) |
+| EMX Study | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/EMX-Study-0.1.0-Standalone.zip) | — | [Code](Source/EMX-Study-0.1.0) |
+| Esoteric Step 0 | 0.0.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Esoteric-Step-0-0.0.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Esoteric-Step-0-0.0.1-VST3.zip) | [Code](Source/Esoteric-Step-0-0.0.1) |
+| Feedback Matrix | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Feedback-Matrix-0.1.0-Standalone.zip) | — | [Code](Source/Feedback-Matrix-0.1.0) |
+| Feedback Matrix | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Feedback-Matrix-0.1.1-Standalone.zip) | — | [Code](Source/Feedback-Matrix-0.1.1) |
+| Percussion Lab | 0.0.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.0.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.0.1-VST3.zip) | [Code](Source/Percussion-Lab-0.0.1) |
+| Percussion Lab | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.1.0-Standalone.zip) | — | [Code](Source/Percussion-Lab-0.1.0) |
+| Percussion Lab | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.1.1-Standalone.zip) | — | [Code](Source/Percussion-Lab-0.1.1) |
+| Percussion Lab | 0.1.2 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.1.2-Standalone.zip) | — | [Code](Source/Percussion-Lab-0.1.2) |
+| Percussion Lab | 0.1.3 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.1.3-Standalone.zip) | — | [Code](Source/Percussion-Lab-0.1.3) |
+| Percussion Lab | 0.1.4 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.1.4-Standalone.zip) | — | [Code](Source/Percussion-Lab-0.1.4) |
+| Percussion Lab | 0.2.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.2.1-Standalone.zip) | — | [Code](Source/Percussion-Lab-0.2.1) |
+| Percussion Lab | 0.3.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.3.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.3.1-VST3.zip) | [Code](Source/Percussion-Lab-0.3.1) |
+| Percussion Lab | 0.4.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.4.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.4.0-VST3.zip) | [Code](Source/Percussion-Lab-0.4.0) |
+| Percussion Lab | 0.4.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.4.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.4.1-VST3.zip) | [Code](Source/Percussion-Lab-0.4.1) |
+| Tribalist | 0.4.0 Canopy | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Tribalist-0.4.0-Canopy-Standalone.zip) | — | [Code](Source/Tribalist-0.4.0-Canopy) |
+| Tribalist | 0.4.0 Streams | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Tribalist-0.4.0-Streams-Standalone.zip) | — | [Code](Source/Tribalist-0.4.0-Streams) |
+| Tribalist | 0.4.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Tribalist-0.4.1-Standalone.zip) | — | [Code](Source/Tribalist-0.4.1) |
+| Virtualtribe | 0.2.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Virtualtribe-0.2.0-Standalone.zip) | — | [Code](Source/Virtualtribe-0.2.0) |
+| Virtualtribe | 0.3.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Virtualtribe-0.3.0-Standalone.zip) | — | [Code](Source/Virtualtribe-0.3.0) |
+| Virtualtribe | 0.3.1 Default | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Virtualtribe-0.3.1-Default-Standalone.zip) | — | [Code](Source/Virtualtribe-0.3.1-Default) |
+| Virtualtribe | 0.4.0 Prototype | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Virtualtribe-0.4.0-Prototype-Standalone.zip) | — | [Code](Source/Virtualtribe-0.4.0-Prototype) |
+
+## Playing notes
+
+- **ACID CORE** · In 0.3.2, use Options → Load a saved state and select the included groove.
+- **Percussion Lab** · In 0.4.1, load the Full kit 150 preset. The earliest build is a click test.
+- **Feedback Matrix** · Keep the demo WAV beside the executable. Press Space to play and follow QUICK-START.txt.
+- **Virtualtribe** · Start with 0.3.1 and press Space. The 0.4.0 prototype is a separate experiment.
+- **Callsign** · Speech generates its own sounds. Two later sample experiments are omitted pending audio clearance.
+
+## Source and licences
+
+The applications are distributed under [AGPL version 3 only](Licenses/AGPL-3.0.md). Individual components retain their own licences, including MIT where marked. See [third-party notices](Licenses), the [JUCE source archive](Source/JUCE-9.0.6.zip) and [build instructions](BUILD.md). The source snapshots omit development history and private records. On 21 December 2026 identifying details were removed from test comments. The program binaries are unchanged.

@@ -1,0 +1,397 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Headless tests of the eight-row JUCE adapter: the playtest checks, MIDI, state and the editor grid.
+#include <juce_audio_utils/juce_audio_utils.h>
+#include "PercussionEditor.h"
+#include "PercussionProcessor.h"
+#include "TestMain.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+
+namespace {
+using ei::perc::DrumMachine;
+using ei::perc::Pattern;
+using ei::perc::Step;
+using ei::perc::rowCount;
+using ei::perc::stepCount;
+using ei::perc::test::check;
+using Event = std::pair<std::size_t, juce::MidiMessage>; // absolute sample position, message
+
+constexpr float sentinel = 7.0f;
+
+std::unique_ptr<PercussionProcessor> makeProcessor(int maxBlock = 4096) {
+    auto p = std::make_unique<PercussionProcessor>();
+    check(p->getTotalNumOutputChannels() == 2, "output is not stereo");
+    p->setRateAndBufferSizeDetails(48000, maxBlock);
+    p->prepareToPlay(48000, maxBlock);
+    return p;
+}
+
+// Processes 'total' samples in blocks of 'block'. Every sample starts as a sentinel, so the processor
+// must write all of them; left and right must be identical.
+std::vector<float> run(PercussionProcessor& p, std::size_t total, int block, const std::vector<Event>& events = {}) {
+    std::vector<float> out;
+    out.reserve(total);
+    for (std::size_t at = 0; at < total;) {
+        const int n = static_cast<int>(std::min<std::size_t>(static_cast<std::size_t>(block), total - at));
+        juce::AudioBuffer<float> audio(2, n);
+        for (int c = 0; c < 2; ++c)
+            for (int i = 0; i < n; ++i) audio.setSample(c, i, sentinel);
+        juce::MidiBuffer midi;
+        for (const auto& e : events)
+            if (e.first >= at && e.first < at + static_cast<std::size_t>(n)) midi.addEvent(e.second, static_cast<int>(e.first - at));
+        p.processBlock(audio, midi);
+        for (int i = 0; i < n; ++i) {
+            check(audio.getSample(1, i) == audio.getSample(0, i), "left and right differ");
+            out.push_back(audio.getSample(0, i));
+        }
+        at += static_cast<std::size_t>(n);
+    }
+    return out;
+}
+
+std::size_t stepStart(std::uint64_t k, int bpm, std::uint32_t rate = 48000) {
+    const std::uint64_t ticks = 15ULL * 1'000'000ULL * rate / 2;
+    const std::uint64_t tempo = static_cast<std::uint64_t>(bpm) * 1'000'000ULL;
+    return static_cast<std::size_t>((2 * k * ticks + tempo - 1) / tempo);
+}
+
+struct Hit {
+    std::size_t at;
+    int row;
+    int sound;
+    float gain;
+};
+
+// Independent expectation, as in the core tests: a retrigger cuts its row; rows add in row order.
+std::vector<float> expected(const DrumMachine& m, std::vector<Hit> hits, std::size_t total) {
+    std::vector<std::vector<float>> rows(rowCount, std::vector<float>(total, 0.0f));
+    std::sort(hits.begin(), hits.end(), [](const Hit& a, const Hit& b) { return a.at < b.at; });
+    for (std::size_t h = 0; h < hits.size(); ++h) {
+        std::size_t end = total;
+        for (std::size_t later = h + 1; later < hits.size(); ++later)
+            if (hits[later].row == hits[h].row) { end = std::min(total, hits[later].at); break; }
+        const auto& s = m.sound(hits[h].sound);
+        for (std::size_t i = 0; i < s.size() && hits[h].at + i < end; ++i)
+            rows[static_cast<std::size_t>(hits[h].row)][hits[h].at + i] = s[i] * hits[h].gain;
+    }
+    std::vector<float> out(total, 0.0f);
+    for (std::size_t i = 0; i < total; ++i) {
+        float v = 0.0f;
+        for (int r = 0; r < rowCount; ++r) v += rows[static_cast<std::size_t>(r)][i];
+        out[i] = std::clamp(v, -DrumMachine::outputLimit, DrumMachine::outputLimit);
+    }
+    return out;
+}
+
+// Every hit the pattern plays in 'passes' passes from Play.
+std::vector<Hit> patternHits(const Pattern& p, int passes) {
+    std::vector<Hit> hits;
+    for (int pass = 0; pass < passes; ++pass)
+        for (int s = 0; s < stepCount; ++s)
+            for (int r = 0; r < rowCount; ++r) {
+                const Step v = p.steps[static_cast<std::size_t>(r)][static_cast<std::size_t>(s)];
+                if (v != Step::rest)
+                    hits.push_back({stepStart(static_cast<std::uint64_t>(pass * stepCount + s), p.tempoBpm), r,
+                                    p.sound[static_cast<std::size_t>(r)],
+                                    v == Step::accent ? DrumMachine::accentGain : DrumMachine::hitGain});
+            }
+    return hits;
+}
+
+void same(const std::vector<float>& got, const std::vector<float>& want, const std::string& what) {
+    check(got.size() == want.size(), what + ": length differs");
+    for (std::size_t i = 0; i < got.size(); ++i)
+        if (got[i] != want[i])
+            throw std::runtime_error(what + ": first difference at sample " + std::to_string(i) + " (got " +
+                                     std::to_string(got[i]) + ", expected " + std::to_string(want[i]) + ")");
+}
+
+bool silentFrom(const std::vector<float>& x, std::size_t from) {
+    return std::all_of(x.begin() + static_cast<std::ptrdiff_t>(from), x.end(), [](float v) { return v == 0.0f; });
+}
+
+Pattern emptyPattern(int bpm = 120) {
+    Pattern p;
+    p.tempoBpm = bpm;
+    return p;
+}
+
+// Playtest: open, press Play, hear the starter groove.
+void starterGroovePlays() {
+    auto p = makeProcessor();
+    check(p->getPattern() == ei::perc::starterPattern(), "a new instrument does not open with the starter pattern");
+    check(p->displayedStep() == -1, "a step is shown before Play");
+    p->setPlaying(true);
+    const std::size_t total = 2 * stepStart(16, 128) + 20000;
+    const auto out = run(*p, total, 512);
+    same(out, expected(p->machine(), patternHits(p->getPattern(), 3), total), "starter groove, two passes");
+    double energy = 0.0;
+    for (float v : out) energy += static_cast<double>(v) * v;
+    check(energy > 1.0, "starter groove is silent");
+    check(p->displayedStep() >= 0, "no step shown while playing");
+}
+
+// Playtest: one hit per row, a step shared by all eight, each row's mapped sound.
+void rowsAndSharedStep() {
+    auto p = makeProcessor();
+    Pattern pat = emptyPattern();
+    for (int r = 0; r < rowCount; ++r) {
+        pat.steps[static_cast<std::size_t>(r)][static_cast<std::size_t>(r)] = Step::hit;
+        pat.steps[static_cast<std::size_t>(r)][12] = Step::hit;
+    }
+    pat.sound = {3, 1, 2, 0, 4, 5, 6, 7}; // kick and closed hat rows swap sounds
+    p->setPattern(pat);
+    p->setPlaying(true);
+    const std::size_t total = stepStart(16, 120) - 1;
+    const auto out = run(*p, total, 512);
+    const auto hits = patternHits(pat, 1);
+    same(out, expected(p->machine(), hits, total), "one hit per row and a shared step");
+    for (int r = 0; r < rowCount; ++r) {
+        auto without = hits;
+        without.erase(std::remove_if(without.begin(), without.end(), [r](const Hit& h) { return h.row == r && h.at == stepStart(12, 120); }),
+                      without.end());
+        const auto other = expected(p->machine(), without, total);
+        double diff = 0.0;
+        for (std::size_t i = 0; i < total; ++i) diff = std::max(diff, static_cast<double>(std::abs(out[i] - other[i])));
+        check(diff > 1e-3, std::string(ei::perc::rowName(r)) + " cannot be heard on the shared step");
+    }
+    std::cout << "  shared step, all eight rows: peak before the safety clamp " << p->machine().peakBeforeLimit() << '\n';
+}
+
+// Playtest: an accented step is stronger than an ordinary hit on the same row.
+void accentVersusHit() {
+    auto p = makeProcessor();
+    Pattern pat = emptyPattern();
+    pat.steps[0][0] = Step::hit;
+    pat.steps[0][8] = Step::accent;
+    p->setPattern(pat);
+    p->setPlaying(true);
+    const auto out = run(*p, stepStart(16, 120), 512);
+    const std::size_t len = p->machine().sound(0).size();
+    auto rms = [&](std::size_t from) {
+        double sum = 0.0;
+        for (std::size_t i = from; i < from + len; ++i) sum += static_cast<double>(out[i]) * out[i];
+        return std::sqrt(sum / static_cast<double>(len));
+    };
+    const double ratio = rms(stepStart(8, 120)) / rms(0);
+    std::cout << "  kick row, accent / hit RMS: " << ratio << " (" << 20.0 * std::log10(ratio) << " dB)\n";
+    check(ratio > 1.5, "accent is not clearly stronger than a hit");
+}
+
+// Playtest: a rest edited into a hit during playback is heard on the next pass.
+void liveEdit() {
+    auto p = makeProcessor();
+    p->setPattern(emptyPattern());
+    p->setPlaying(true);
+    const std::size_t editAt = 32768; // a block boundary during step 6 of the first pass
+    auto out = run(*p, editAt, 512);
+    p->setStep(4, 2, Step::hit); // already passed
+    p->setStep(4, 9, Step::accent); // still ahead
+    const std::size_t total = stepStart(32, 120) + 5000;
+    const auto rest = run(*p, total - editAt, 512);
+    out.insert(out.end(), rest.begin(), rest.end());
+    same(out, expected(p->machine(), {{stepStart(9, 120), 4, 4, DrumMachine::accentGain},
+                                      {stepStart(18, 120), 4, 4, DrumMachine::hitGain},
+                                      {stepStart(25, 120), 4, 4, DrumMachine::accentGain}}, total),
+         "edits during playback");
+}
+
+// Each row has its own MIDI trigger, at the event's sample, for any block size.
+void midiRowTriggers() {
+    for (int block : {1, 32, 64, 257, 512, 4096}) {
+        auto p = makeProcessor();
+        p->setPattern(emptyPattern());
+        p->setNote(7, 60); // the bell row moves to note 60
+        std::vector<Event> events;
+        std::vector<Hit> hits;
+        for (int r = 0; r < rowCount; ++r) {
+            const std::size_t at = 100 + 3001 * static_cast<std::size_t>(r);
+            const int note = r == 7 ? 60 : ei::perc::defaultNotes[static_cast<std::size_t>(r)];
+            events.push_back({at, juce::MidiMessage::noteOn(1, note, static_cast<juce::uint8>(127))});
+            hits.push_back({at, r, r, 1.0f});
+        }
+        events.push_back({30000, juce::MidiMessage::noteOn(1, 56, static_cast<juce::uint8>(127))}); // old bell note
+        events.push_back({30500, juce::MidiMessage::noteOff(1, 36)}); // one-shots ignore note-off
+        const std::size_t total = 60000;
+        same(run(*p, total, block, events), expected(p->machine(), hits, total), "MIDI rows, block " + std::to_string(block));
+    }
+}
+
+void stopReleases() {
+    auto p = makeProcessor();
+    Pattern pat = emptyPattern();
+    pat.steps[0][0] = Step::accent;
+    p->setPattern(pat);
+    p->setPlaying(true);
+    auto out = run(*p, 3072, 512);
+    p->setPlaying(false);
+    const auto after = run(*p, 2048, 512);
+    check(after[0] != 0.0f, "stop cut the kick without a fade");
+    check(silentFrom(after, p->machine().releaseSamples()), "sound continues after Stop and the release fade");
+    check(p->displayedStep() == -1, "a step is shown after Stop");
+}
+
+void silencedBy(const juce::MidiMessage& message, std::size_t silentAfter, const std::string& what) {
+    auto p = makeProcessor();
+    const auto out = run(*p, 6000, 512, {{0, juce::MidiMessage::noteOn(1, 36, static_cast<juce::uint8>(127))},
+                                         {3000, message}});
+    check(out[100] != 0.0f, what + ": kick did not start");
+    check(silentFrom(out, 3000 + silentAfter), what + ": sound continues");
+}
+void allNotesOff() { silencedBy(juce::MidiMessage::allNotesOff(1), 96, "all notes off (CC 123)"); }
+void allSoundOff() { silencedBy(juce::MidiMessage::allSoundOff(1), 0, "all sound off (CC 120)"); }
+
+void resetAndPrepareSilence() {
+    for (int which = 0; which < 2; ++which) {
+        auto p = makeProcessor();
+        run(*p, 512, 512, {{0, juce::MidiMessage::noteOn(1, 36, static_cast<juce::uint8>(127))}});
+        if (which == 0) p->reset();
+        else p->prepareToPlay(48000, 4096);
+        check(silentFrom(run(*p, 512, 512), 0), which == 0 ? "reset() keeps sounding" : "prepareToPlay() keeps sounding");
+    }
+}
+
+// Playtest: stop, save, close, reopen: pattern, accents, tempo and sound assignments return.
+void saveAndReopen() {
+    auto p = makeProcessor();
+    p->setStep(1, 3, Step::accent);
+    p->setStep(0, 4, Step::rest);
+    p->setStep(7, 15, Step::hit);
+    p->setTempo(137);
+    p->setSound(0, 5);
+    p->setSound(5, 0);
+    p->setNote(1, 40);
+    p->setPlaying(true);
+    run(*p, 10000, 512);
+    p->setPlaying(false);
+    run(*p, 512, 512);
+    const Pattern edited = p->getPattern();
+
+    juce::MemoryBlock state;
+    p->getStateInformation(state);
+    auto reopened = makeProcessor(); // a fresh instrument, holding the starter pattern
+    reopened->setStateInformation(state.getData(), static_cast<int>(state.getSize()));
+    check(reopened->getPattern() == edited, "host state does not restore pattern, accents, tempo, sounds and notes");
+    check(!reopened->isPlayRequested(), "a restored instrument starts playing by itself");
+
+    const auto file = juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("pl-state", ".perclab");
+    check(p->stateXml()->writeTo(file), "pattern file not written");
+    auto fromFile = makeProcessor();
+    const auto xml = juce::parseXML(file);
+    check(xml != nullptr && fromFile->loadStateXml(*xml), "saved pattern file does not open");
+    file.deleteFile();
+    check(fromFile->getPattern() == edited, "file Save/Open does not restore the edits");
+
+    for (auto* q : {p.get(), reopened.get(), fromFile.get()}) q->setPlaying(true);
+    const std::size_t total = stepStart(16, 137) + 5000;
+    const auto a = run(*p, total, 512);
+    same(run(*reopened, total, 512), a, "reopened instrument plays differently");
+    same(run(*fromFile, total, 512), a, "opened file plays differently");
+}
+
+void rejected(const juce::String& text, const std::string& what) {
+    auto p = makeProcessor();
+    p->setTempo(99);
+    const Pattern before = p->getPattern();
+    juce::MemoryBlock block;
+    if (const auto xml = juce::parseXML(text)) juce::AudioProcessor::copyXmlToBinary(*xml, block);
+    else block.append(text.toRawUTF8(), text.getNumBytesAsUTF8());
+    p->setStateInformation(block.getData(), static_cast<int>(block.getSize()));
+    check(p->getPattern() == before, "accepted " + what);
+}
+
+juce::String goodState(const juce::String& tweak = {}, const juce::String& with = {}) {
+    juce::String rows;
+    for (int r = 0; r < rowCount; ++r)
+        rows << "<Row index=\"" << r << "\" sound=\"" << r << "\" note=\"" << (36 + r) << "\" steps=\"x...............\"/>";
+    juce::String text = "<PercussionLab format=\"2\" tempo=\"120\">" + rows + "</PercussionLab>";
+    return tweak.isEmpty() ? text : text.replaceFirstOccurrenceOf(tweak, with);
+}
+
+void stateValidation() {
+    {   // the reference text itself must be accepted, or the rejections below prove nothing
+        auto p = makeProcessor();
+        const auto xml = juce::parseXML(goodState());
+        check(xml != nullptr && p->loadStateXml(*xml), "a well-formed state is rejected");
+        check(p->getPattern().tempoBpm == 120 && p->getPattern().note[3] == 39, "well-formed state read wrongly");
+    }
+    rejected("not xml at all", "garbage");
+    rejected("<PercussionLab format=\"1\"/>", "P0's format 1");
+    rejected(goodState("format=\"2\"", "format=\"3\""), "format 3");
+    rejected(goodState("<PercussionLab", "<AcidVoiceV1"), "another instrument's tag");
+    rejected(goodState("tempo=\"120\"", "tempo=\"39\""), "tempo 39");
+    rejected(goodState("tempo=\"120\"", "tempo=\"12x\""), "a non-numeric tempo");
+    rejected(goodState("tempo=\"120\"", "tempo=\" 99\""), "a tempo with a leading space");
+    rejected(goodState("tempo=\"120\"", "tempo=\"120\" extra=\"1\""), "an extra attribute");
+    rejected(goodState("steps=\"x...............\"", "steps=\"x..............\""), "a 15-step row");
+    rejected(goodState("steps=\"x...............\"", "steps=\"o...............\""), "an unknown step character");
+    rejected(goodState("sound=\"3\"", "sound=\"8\""), "sound 8");
+    rejected(goodState("note=\"36\"", "note=\"128\""), "note 128");
+    rejected(goodState("index=\"7\"", "index=\"6\""), "a repeated row");
+    rejected(goodState("<Row index=\"7\"", "<Raw index=\"7\""), "a wrong child element");
+    rejected(goodState("</PercussionLab>", "<Row index=\"8\" sound=\"0\" note=\"0\" steps=\"................\"/></PercussionLab>"),
+             "nine rows");
+}
+
+// The editor: grid geometry, click cycling, and a snapshot when PL_SNAPSHOT names a PNG path.
+void editorGrid() {
+    juce::ScopedJuceInitialiser_GUI gui;
+    auto p = makeProcessor();
+    std::unique_ptr<juce::AudioProcessorEditor> editor(p->createEditor());
+    auto* ed = dynamic_cast<PercussionEditor*>(editor.get());
+    check(ed != nullptr, "createEditor did not return the PERCUSSION LAB editor");
+    check(ed->getWidth() == 1000 && ed->getHeight() == 470, "editor size changed");
+    auto& grid = ed->grid();
+    check(grid.getWidth() > 0 && grid.getHeight() > 0, "grid has no area");
+    for (int r = 0; r < rowCount; ++r)
+        for (int s = 0; s < stepCount; ++s) {
+            int row = -1, step = -1;
+            check(grid.cellAt(grid.cellBounds(r, s).getCentre(), row, step) && row == r && step == s,
+                  "cell " + std::to_string(r) + "," + std::to_string(s) + " does not map back to itself");
+        }
+    p->setStep(2, 5, Step::rest);
+    const Step cycleOrder[] = {Step::hit, Step::accent, Step::rest};
+    for (Step want : cycleOrder) {
+        grid.cycle(2, 5);
+        check(p->getStep(2, 5) == want, "a click does not cycle rest > hit > accent > rest");
+    }
+    p->setPlaying(true);
+    run(*p, 7000, 512);
+    ed->refreshFromProcessor();
+    const auto image = ed->createComponentSnapshot(ed->getLocalBounds());
+    check(image.isValid(), "editor snapshot failed");
+    const auto path = juce::SystemStats::getEnvironmentVariable("PL_SNAPSHOT", {});
+    if (path.isNotEmpty()) {
+        juce::File file(path);
+        file.deleteFile();
+        juce::FileOutputStream stream(file);
+        juce::PNGImageFormat png;
+        check(stream.openedOk() && png.writeImageToStream(image, stream), "snapshot not written");
+        std::cout << "  editor snapshot written to " << path << '\n';
+    }
+    editor.reset();
+}
+
+const ei::perc::test::Case cases[] = {
+    {"starter_groove_plays", starterGroovePlays},
+    {"rows_and_shared_step", rowsAndSharedStep},
+    {"accent_versus_hit", accentVersusHit},
+    {"live_edit", liveEdit},
+    {"midi_row_triggers", midiRowTriggers},
+    {"stop_releases", stopReleases},
+    {"all_notes_off", allNotesOff},
+    {"all_sound_off", allSoundOff},
+    {"reset_and_prepare_silence", resetAndPrepareSilence},
+    {"save_and_reopen", saveAndReopen},
+    {"state_validation", stateValidation},
+    {"editor_grid", editorGrid},
+};
+}
+
+int main(int argc, char** argv) { return ei::perc::test::runCases(cases, argc, argv); }
