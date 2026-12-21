@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUTANT · WT AM 0.1.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 40% 14%,#393b36,#151715 78%);color:#e8e7d8;display:grid;place-items:center;font:16px/1.5 "Segoe UI",sans-serif}main{width:min(97vw,1340px,131vh);position:relative;margin:1vh 0}canvas{display:block;width:100%;aspect-ratio:1040/764;border-radius:1.6%;box-shadow:0 20px 50px #0009,0 5px 8px #000a;touch-action:none;user-select:none;outline:none}
+dialog{background:#eeede2;color:#272821;width:min(93vw,590px);border:0;border-radius:10px;padding:24px 30px;box-shadow:0 8px 64px #000a}dialog::backdrop{background:#0009}h2{font:900 24px "Arial Black",sans-serif;margin:0 0 15px}p{margin:12px 0}button,select{font:inherit;border:0;padding:7px 12px;border-radius:4px;background:#23261f;color:#f5f4e3}button{cursor:pointer;float:right}a{color:#783218}small{display:block;clear:both;font-size:13px}select{max-width:100%}#warning{display:none;background:#fff2ce;color:#421d11;padding:8px 14px;border-radius:5px;margin:12px 0}
+</style></head>
+<body><main><canvas width="1040" height="764" tabindex="0" aria-label="Mutant WT AM oscillator. Space to trigger, L to loop, Escape to stop. 1 to 9 choose new waves. B for sub, F for flanger, P for phaser, R for AM lock. I for instructions."></canvas><div id="warning" role="alert"></div></main>
+<dialog id="help"><button onclick="this.parentNode.close()">Close</button><h2>MUTANT / WT AM</h2>
+<p><b>Bang</b> restarts the slice. <b>Loop</b> repeats it. Turn Head to move the start, then Tail to set the length within the remaining sound. Try a short slice with a slow Speed. Stop silences and disarms the clock.</p>
+<p><b>WT AM</b> 01–23 come from MSG. Use <b>1–9</b> for the nine new waves. <b>B</b> adds an octave-down sub. <b>F</b> and <b>P</b> toggle flanger and phaser. Drag the sliders horizontally. Sweep is the time in seconds for one complete pass.</p>
+<p><b>R</b> locks the AM to the slice. Turn AM Ratio for divisions or multiples. Speed runs from silent pause to 1.500×. Shift + wheel trims by 0.001×. Double-click Speed to restore 1×.</p>
+<p><b>INT</b> starts a steady retrigger. <b>MIDI</b> accepts 24 PPQN plus transport. <b>Pulse</b> listens for positive edges on audio input 1. Use a suitable audio interface and a line-level signal. Input is never monitored. Select a source and press Arm or Start.</p>
+<label for="devices">External input</label> <select id="devices"></select>
+<p>Click the sides of a clock value or drag up and down. Press I for help. Use a current Edge or Chrome for audio and MIDI. Your browser may require permission or a secure origin.</p>
+<small>Local noncommercial adaptation · CC BY-NC-SA · Ross Fish / Møffenzeef Mødular <a target="_blank" rel="noopener" href="https://github.com/moffenzeefmodular/GMO">GMØ</a> and <a target="_blank" rel="noopener" href="https://github.com/moffenzeefmodular/MSG">MSG</a>. Original sketches credit David Johnson-Davies (CC BY 4.0) and Tim Barrass (Mozzi). Windowing, DSP adaptation, clock and UI by Esoteric Instruments.</small></dialog>
+<script>
+"use strict";
+const tables=[{"offset": 0, "size": 238, "name": "AM 01"}, {"offset": 238, "size": 238, "name": "AM 02"}, {"offset": 476, "size": 238, "name": "AM 03"}, {"offset": 714, "size": 238, "name": "AM 04"}, {"offset": 952, "size": 238, "name": "AM 05"}, {"offset": 1190, "size": 238, "name": "AM 06"}, {"offset": 1428, "size": 238, "name": "AM 07"}, {"offset": 1666, "size": 238, "name": "AM 08"}, {"offset": 1904, "size": 238, "name": "AM 09"}, {"offset": 2142, "size": 226, "name": "AM 10"}, {"offset": 2368, "size": 226, "name": "AM 11"}, {"offset": 2594, "size": 238, "name": "AM 12"}, {"offset": 2832, "size": 238, "name": "AM 13"}, {"offset": 3070, "size": 238, "name": "AM 14"}, {"offset": 3308, "size": 238, "name": "AM 15"}, {"offset": 3546, "size": 238, "name": "AM 16"}, {"offset": 3784, "size": 238, "name": "AM 17"}, {"offset": 4022, "size": 238, "name": "AM 18"}, {"offset": 4260, "size": 238, "name": "AM 19"}, {"offset": 4498, "size": 238, "name": "AM 20"}, {"offset": 4736, "size": 238, "name": "AM 21"}, {"offset": 4974, "size": 238, "name": "AM 22"}, {"offset": 5212, "size": 238, "name": "AM 23"}, {"offset": 5450, "size": 238, "name": "HOLLOW"}, {"offset": 5688, "size": 238, "name": "RUBBER"}, {"offset": 5926, "size": 238, "name": "REED"}, {"offset": 6164, "size": 238, "name": "TINE"}, {"offset": 6402, "size": 238, "name": "VOWEL"}, {"offset": 6640, "size": 238, "name": "RAZOR"}, {"offset": 6878, "size": 238, "name": "BOTTLE"}, {"offset": 7116, "size": 238, "name": "WIRE"}, {"offset": 7354, "size": 238, "name": "COIL"}],pcm=Uint8Array.from(atob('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'),x=>x.charCodeAt(0));
+const uint16_t=x=>x&65535, uint8_t=x=>x&255, truncInt=Math.trunc, wide=x=>x, readCell=(d,i)=>d[i];
+function makeEngine(){ return {v:{pos:0,phase:0,active:false,remainder:0,cycles:0,delta:0},source:0,armed:false,transport:true,rate:48000,div:2,clock:0,hits:0,pulseCount:0,guard:0,high:false,timeout:0,pulseFlash:0,hp:0,prev:0,gain:0,target:0,
+ subMix:0,subTarget:0,subHP:0,oldSub:0,last:0,flange:0,phaser:0,fTarget:0,pTarget:0,lfo:0,lfoStep:0,
+ ring:new Float64Array(2048),poles:new Float64Array(4),feedback:0,write:0,filled:0}; }
+
+function strike(v) {
+    v.pos = wide(v.first) << 14;
+    v.phase = v.inc;
+    v.active = true;
+}
+
+function shape(raw,phase) {
+    let a = phase >> 8;
+    let tri = a < 128 ? a : 255 - a;
+    let byte = raw < 128 ? raw : raw - 256;
+    // Signed-byte product, arithmetic shift and PWM wrap from MSG Wavetable AM.
+    return (((byte * tri) >> 6) & 255) - 128;
+}
+
+function tick(v,data,offset) {
+    if (!v.active) return 0;
+    let cell = v.pos >> 14;
+    // The MSG modulator advances on source cells, including skipped cells.
+    let out = shape(readCell(data,offset+cell), v.phase);
+    v.pos += v.step;
+    let crossed = (v.pos >> 14) - cell;
+    if (crossed) v.phase = (v.phase + crossed*v.inc) & 65535;
+    if ((v.pos >> 14) >= v.end) {
+        if (v.loop) v.pos -= wide(v.end - v.first) << 14;
+        else v.active = false;
+    }
+    return out;
+}
+
+function beginCell(n,head) { return truncInt((n-10)*head/1000); }
+function endCell(n,first,tail) {
+    return first+10+truncInt((n-first-10)*tail/1000);
+}
+function amRate(color) {
+    return color<=50 ? 15+truncInt(color*85/50) : 100+(color-50)*58;
+}
+function ratioTop(i) {
+    return i==3 || i==6 ? 2 : i==5 || i==7 ? 3 : i==8 ? 4 : 1;
+}
+function ratioBottom(i) {
+    return i==0 ? 8 : i==1 ? 4 : i==2 || i==5 ? 2 : i==3 ? 3 : 1;
+}
+function restart(v) {
+    v.remainder=0;
+    v.cycles=0;
+    strike(v);
+}
+function clearSound(s) {
+    s.hp=0;
+    s.prev=0;
+    s.oldSub=0;
+    s.subHP=0;
+    s.filled=0;
+    s.feedback=0;
+    for (let i=0;i<4;i++) s.poles[i]=0;
+}
+function silence(s) {
+    s.v.active=false;
+    s.pulseCount=0;
+    s.clock=0;
+    s.timeout=0;
+    s.high=false;
+    s.guard=0;
+    s.pulseFlash=0;
+    clearSound(s);
+    s.lfo=0;
+    s.last=0;
+    s.subMix=s.subTarget;
+    s.flange=s.fTarget;
+    s.phaser=s.pTarget;
+}
+function bang(s) {
+    restart(s.v);
+    s.pulseFlash=truncInt(s.rate/14);
+    s.hits++;
+}
+function setupLane(v,p,n,delta) {
+    v.first=uint16_t(beginCell(n,p.head));
+    v.end=uint16_t(endCell(n,v.first,p.tail));
+    if ((v.pos>>14)<v.first || (v.pos>>14)>=v.end) v.pos=wide(v.first)<<14;
+    v.delta=delta;
+    v.inc=uint16_t(amRate(p.color));
+    v.loop=p.loop!=0;
+    v.numerator=p.lockOn!=0 ? ratioTop(p.ratio) : 0;
+    v.denominator=ratioBottom(p.ratio);
+}
+function configure(s,p,n,offset,rate) {
+    if (s.source!=p.source || s.armed!=(p.run!=0)) {
+        silence(s);
+        s.transport=true;
+    }
+    s.source=p.source;
+    s.rate=rate;
+    s.armed=p.run!=0;
+    s.offset=offset;
+    // Keep the original integer increment at every 0.1.0 knob setting.
+    // Fractional Q14 increments preserve the new thousandths at crawl speeds.
+    let speed=p.speed<0 ? 0 : (p.speed>1500 ? 1500 : p.speed);
+    let delta=268435456.0*speed/(1000.0*rate);
+    if (speed%10==0) delta=truncInt(delta+0.5);
+    setupLane(s.v,p,n,delta);
+    if (delta==0) clearSound(s);
+    s.subTarget=p.subOn ? p.subLevel*0.01 : 0;
+    s.fTarget=p.effect==1 ? p.mix*0.01 : 0;
+    s.pTarget=p.effect==2 ? p.mix*0.01 : 0;
+    s.lfoStep=10.0/(rate*p.sweep);
+    if (!s.v.active) {
+        s.subMix=s.subTarget;
+        s.flange=s.fTarget;
+        s.phaser=s.pTarget;
+    }
+    s.target=p.level*0.00005;
+    s.bpm=p.bpm;
+    if (s.div!=p.div) s.pulseCount=0;
+    s.div=p.div;
+    s.interval=p.source==3 ? (1<<p.div) : (24>>p.div);
+}
+function external(s) {
+    if (!s.armed || !s.transport || s.source<2) return;
+    if (s.pulseCount==0) bang(s);
+    s.pulseCount++;
+    if (s.pulseCount>=s.interval) s.pulseCount=0;
+    s.timeout=s.source==2 ? s.rate : 4*s.rate;
+}
+function midi(s,msg) {
+    if (!s.armed || s.source!=2) return;
+    if (msg==248) external(s);
+    if (msg==250 || msg==252 || msg==242 || msg==255) {
+        silence(s);
+        s.transport=msg==250;
+    }
+    if (msg==251) s.transport=true;
+}
+function pulse(s,x,threshold) {
+    if (s.guard>0) s.guard--;
+    if (x<=threshold*0.003) s.high=false;
+    if (!s.high && x>=threshold*0.01) {
+        s.high=true;
+        if (s.guard==0) {
+            external(s);
+            s.guard=truncInt(s.rate/100);
+        }
+    }
+}
+function readLane(v,data,offset) {
+    if (!v.active) return 0;
+    let cell=v.pos>>14;
+    if (v.numerator!=0) {
+        // Derive the AM phase from the actual slice. 24 is a common multiple
+        // of the ratio denominators, so even the ten-cell window never drifts.
+        let length=v.end-v.first;
+        let count=(v.cycles%v.denominator)*length+cell-v.first;
+        v.phase=uint16_t(truncInt(65536.0*count*v.numerator/(length*v.denominator)));
+    }
+    v.remainder+=v.delta;
+    v.step=wide(truncInt(v.remainder));
+    v.remainder-=v.step;
+    let x=tick(v,data,offset);
+    if ((v.pos>>14)<wide(cell)) v.cycles=(v.cycles+1)%24;
+    return x;
+}
+function approach(current,target) {
+    let diff=target-current;
+    return diff<0.000001 && diff>-0.000001 ? target : current+0.004*diff;
+}
+function bassWave(v) {
+    if (!v.active) return 0;
+    // Each pass plays half of a rounded wave. Follow the actual slice, with
+    // the same retrigger every time, even while the head or tail is moving.
+    let t=(v.pos/16384.0-v.first)/(v.end-v.first);
+    return 4*t*(1-t)*(v.cycles%2==0 ? 1 : -1);
+}
+function allPass(s,stage,x,k) {
+    let a=(k-1)/(k+1);
+    let y=a*x+s.poles[stage];
+    s.poles[stage]=x-a*y;
+    return y;
+}
+function effects(s,x) {
+    s.flange=approach(s.flange,s.fTarget);
+    s.phaser=approach(s.phaser,s.pTarget);
+    if (s.flange==0 && s.phaser==0) {
+        if (s.filled!=0) {
+            s.filled=0;
+            s.feedback=0;
+            for (let i=0;i<4;i++) s.poles[i]=0;
+        }
+        return x;
+    }
+    let f=s.lfo<0.5 ? s.lfo*2 : 2-s.lfo*2;
+    let u=f*f*(3-2*f);
+    s.lfo+=s.lfoStep;
+    if (s.lfo>=1) s.lfo-=1;
+    // Read only samples written since the most recent stop or freeze.
+    let delay=s.rate*(0.00055+0.00475*u);
+    let n=truncInt(delay);
+    let index=(s.write-n)&2047;
+    let a=s.filled>=n ? s.ring[index] : 0;
+    let b=s.filled>n ? s.ring[(index-1)&2047] : 0;
+    let comb=a+(delay-n)*(b-a);
+    s.ring[s.write]=x+0.52*comb;
+    s.write=(s.write+1)&2047;
+    if (s.filled<2048) s.filled++;
+    // Stagger the four all-pass stages to move two broad notches together.
+    let k=3.141592653589793*(95+1380*u*u)/s.rate;
+    let y=allPass(s,0,x+0.33*s.feedback,k*0.66);
+    y=allPass(s,1,y,k);
+    y=allPass(s,2,y,k*1.58);
+    s.feedback=allPass(s,3,y,k*2.52);
+    return x*(1-0.8*(s.flange+s.phaser))+s.flange*comb*0.87+s.phaser*s.feedback*0.95;
+}
+function sample(s,data) {
+    if (s.pulseFlash>0) s.pulseFlash--;
+    if (s.armed && s.source==1) {
+        if (s.clock<=0) {
+            bang(s);
+            s.clock+=s.rate*60.0/(s.bpm*(1<<s.div));
+        }
+        s.clock-=1;
+    }
+    if (s.timeout>0 && --s.timeout==0) silence(s);
+    if (s.v.delta==0) {
+        // Pause all read heads. Fade the last output to exact digital silence.
+        s.hp=0;
+        s.prev=0;
+        s.gain=0;
+        s.last*=0.96;
+        if (s.last<0.000001 && s.last>-0.000001) s.last=0;
+        return s.last;
+    }
+    let sub=bassWave(s.v);
+    let x=readLane(s.v,data,s.offset);
+    s.hp=x-s.prev+0.9975*s.hp;
+    s.prev=x;
+    s.gain+=0.005*(s.target-s.gain);
+    s.subHP=sub-s.oldSub+0.9985*s.subHP;
+    s.oldSub=sub;
+    s.subMix=approach(s.subMix,s.subTarget);
+    // Add bass after the moving filters so the foundation stays centred.
+    let y=(effects(s,s.hp)*(1-0.24*s.subMix)+105*s.subMix*s.subHP)*s.gain;
+    s.last=y>0.92 ? 0.92 : (y< -0.92 ? -0.92 : y);
+    return s.last;
+}
+
+const defaults={specimen:0,speed:1000,head:0,tail:1000,color:61,level:52,bpm:135,div:2,source:0,loop:1,run:0,threshold:20,subOn:0,subLevel:55,effect:0,mix:48,sweep:32,lockOn:0,ratio:4};
+let p={...defaults};
+const el=document.querySelector("canvas"), c=el.getContext("2d"),help=document.querySelector('#help'),devices=document.querySelector('#devices');
+const absNum=Math.abs,sinNum=Math.sin,cosNum=Math.cos,number=String,join=(a,b)=>a+b,two=n=>String(n).padStart(2,'0'),decimal=(n,d)=>(n/d).toFixed(d===1000?3:1),waveName=i=>tables[i].name,sizeOf=i=>tables[i].size;
+function grad(y,h,a,b){if(a===b)return a;let g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function line(x,y,r,b,w,color){c.beginPath();c.moveTo(x,y);c.lineTo(r,b);c.lineWidth=w;c.strokeStyle=color;c.stroke()}
+function box(x,y,w,h,r,a,b){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=grad(y,h,a,b);c.fill()}
+function disk(x,y,r,a,b){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=grad(y-r,r*2,a,b);c.fill()}
+function label(x,y,t,z,f,col,align){c.font=(f===3?'900 ': 'bold ')+z+'px '+(f===2?'Consolas,monospace':f===3?'"Arial Black",Arial,sans-serif':'Arial,sans-serif');c.textBaseline='middle';c.textAlign=['left','center','right'][align];c.fillStyle=col;c.fillText(t,x,y+1)}
+function wave(id,l,r){
+  const t=tables[id];let last=124;
+  for(let i=0;i<520;i++){
+    let j=Math.floor(t.size*i/520),end=Math.max(j+1,Math.floor(t.size*(i+1)/520)),a=255,b=0;
+    for(;j<end;j++){let v=pcm[t.offset+j];a=Math.min(a,v);b=Math.max(b,v)}
+    let x=i+440,h=124-(b-128)*.28,d=124-(a-128)*.28,col=x>=l&&x<=r?'#befb91':'#607e60';
+    line(x-1,last,x,h,1.35,col);if(d!==h)line(x,h,x,d,1,col);last=d;
+  }
+}
+
+function slot(p) { return p.specimen; }
+// First 40% of travel is 0..0.2x, next 40% is 0.2..1x, final 20% is 1..1.5x.
+function speedPosition(n) {
+    return n<=200 ? n*2.0 : (n<=1000 ? 400+(n-200)*0.5 : 800+(n-1000)*0.4);
+}
+function speedAt(x) {
+    return truncInt(0.5+(x<=400 ? x*0.5 : (x<=800 ? 200+(x-400)*2 : 1000+(x-800)*2.5)));
+}
+function center(i) { return i<4 ? 132+157*i : 778+130*(i-4); }
+function lo(i,p) {
+    if (i==22) return 2;
+    if (i==13) return p.source==3 ? 2 : 30;
+    return 0;
+}
+function hi(i,p) {
+    if (i==0) return 31;
+    if (i==1) return 1500;
+    if (i==2 || i==3) return 1000;
+    if (i==4) return p.lockOn ? 8 : 100;
+    if (i==22) return 128;
+    if (i==13) return p.source==3 ? 90 : 300;
+    if (i==14) return 3;
+    return 100;
+}
+function getVal(i,p) {
+    if (i==0) return p.specimen;
+    if (i==1) return p.speed;
+    if (i==2) return p.head;
+    if (i==3) return p.tail;
+    if (i==4) return p.lockOn ? p.ratio : p.color;
+    if (i==20) return p.subLevel;
+    if (i==21) return p.mix;
+    if (i==22) return p.sweep;
+    if (i==5) return p.level;
+    if (i==13) return p.source==3 ? p.threshold : p.bpm;
+    return p.div;
+}
+function setVal(i,p,val) {
+    let a=lo(i,p);
+    let b=hi(i,p);
+    let n=val<a ? a : (val>b ? b : val);
+    if (i==0) p.specimen=n;
+    if (i==1) p.speed=n;
+    if (i==2) p.head=n;
+    if (i==3) p.tail=n;
+    if (i==4 && !p.lockOn) p.color=n;
+    if (i==4 && p.lockOn) p.ratio=n;
+    if (i==20) p.subLevel=n;
+    if (i==21) p.mix=n;
+    if (i==22) p.sweep=n;
+    if (i==5) p.level=n;
+    if (i==13 && p.source==3) p.threshold=n;
+    if (i==13 && p.source!=3) p.bpm=n;
+    if (i==14) p.div=n;
+}
+function slideVal(i,x,p) {
+    let f=(x-56-242*(i-20))/209.0;
+    return lo(i,p)+truncInt(f*(hi(i,p)-lo(i,p))+0.5);
+}
+function dragVal(i,start,distance,fine,p) {
+    if (i==1 && fine) return truncInt(start+distance+0.5);
+    if (i==1) return speedAt(speedPosition(start)+distance*1000.0/180);
+    return truncInt(0.5+start+distance*(hi(i,p)-lo(i,p))/(fine?1600:180));
+}
+function choose(i,p) {
+    if (i==6) p.subOn=1-p.subOn;
+    if (i==7 || i==8) p.effect=p.effect==i-6 ? 0 : i-6;
+    if (i==23) p.lockOn=1-p.lockOn;
+    if (i>=24 && i<=32) p.specimen=i-1;
+    if (i>=9 && i<=12 && i-9!=p.source) {
+        p.source=i-9;
+        p.run=0;
+        p.div=p.source==3 ? 0 : 2;
+    }
+    if (i==15 && p.source!=0) p.run=1-p.run;
+    if (i==16) p.loop=1-p.loop;
+    if (i==18) p.run=0;
+}
+function hit(x,y,p) {
+    if (x>=355 && x<=392 && y>=47 && y<=86) return 19;
+    if (x>=50 && x<392 && y>=156 && y<=207) return 6+truncInt((x-50)/114);
+    if (y>=236 && y<=444) {
+        for (let i=0;i<6;i++) if (absNum(x-center(i))<(i<4 ? 74 : 62)) return i;
+    }
+    if (y>=467 && y<=524) {
+        for (let i=0;i<3;i++) if (x>=50+242*i && x<=272+242*i) return 20+i;
+        if (x>=786 && x<=986) return 23;
+    }
+    y-=84;
+    if (x>=55 && x<539 && y>=505 && y<=549) return 9+truncInt((x-55)/121);
+    if (y>=562 && y<=618) {
+        if (x>=55 && x<210 && (p.source==1 || p.source==3)) return 13;
+        if (x>=215 && x<370 && p.source!=0) return 14;
+        if (x>=377 && x<539 && p.source!=0) return 15;
+    }
+    if (y>=495 && y<=619) {
+        if (x>=574 && x<683) return 16;
+        if (x>=691 && x<800) return 18;
+        if (x>=808 && x<988) return 17;
+    }
+    return -1;
+}
+function paramName(i,p) {
+    return i==0 ? "SPECIMEN" : i==1 ? "SPEED" : i==2 ? "HEAD" : i==3 ? "TAIL" : i==4 ? (p.lockOn ? "AM RATIO" : "AM RATE") : "LEVEL";
+}
+function valueName(i,p) {
+    if (i==0) return join(two(1+p.specimen)," / 32");
+    if (i==1) return join(decimal(p.speed,1000),"x");
+    if (i==2 || i==3) return join(decimal(getVal(i,p),10),"%");
+    if (i==4 && p.lockOn) return join(number(ratioTop(p.ratio)),join(" : ",number(ratioBottom(p.ratio))));
+    if (i==4) return number(amRate(p.color));
+    if (i==22) return join(decimal(p.sweep,10)," s");
+    if (i==20 || i==21) return join(number(getVal(i,p)),"%");
+    return join(number(p.level),"%");
+}
+function dial(i,p,selected) {
+    let x=center(i);
+    let y=341;
+    let r=i<4 ? 49 : 39;
+    let f=(getVal(i,p)-lo(i,p))*1.0/(hi(i,p)-lo(i,p));
+    if (i==1) f=speedPosition(p.speed)/1000.0;
+    let ink="#202321";
+    let orange="#ef501c";
+    label(x,255,paramName(i,p),16,1,ink,1);
+    for (let k=0;k<=40;k++) {
+        let a=(-140+7*k)*0.017453293;
+        let l=r+(k%5==0 ? 16 : 11);
+        line(x+sinNum(a)*(r+6),y-cosNum(a)*(r+6),x+sinNum(a)*l,y-cosNum(a)*l,k%5==0 ? 2.4 : 1.15,
+            k<=f*40 ? orange : "#77796f");
+    }
+    disk(x+1,y+5,r+2,"#a4a295","#a4a295");
+    if (i==1) disk(x+70,y-7,3.8,orange,orange);
+    disk(x,y+3,r+1,"#484a42","#131511");
+    disk(x,y,r,"#4c4e46","#0b0c0b");
+    for (let k=0;k<52;k++) {
+        let a=k*0.120830487;
+        line(x+sinNum(a)*(r-5),y-cosNum(a)*(r-5),x+sinNum(a)*(r-1),y-cosNum(a)*(r-1),1.6,"#111310");
+    }
+    disk(x,y-1,r-6,"#73746d","#191a18");
+    disk(x,y-1,r-8,"#43453f","#252622");
+    let angle=(f*280-140)*0.017453293;
+    line(x+sinNum(angle)*13,y-1-cosNum(angle)*13,x+sinNum(angle)*(r-5),y-1-cosNum(angle)*(r-5),5,i==0 ? "#ff632e" : "#fcf8df");
+    box(x-50,408,100,28,5,selected ? ink : "#d4d2c4",selected ? ink : "#d4d2c4");
+    label(x,422,valueName(i,p),16,2,selected ? "#f8f6e8" : ink,1);
+}
+function slider(i,p,selected) {
+    let x=56+(i-20)*242;
+    let on=i==20 ? p.subOn!=0 : p.effect!=0;
+    let ink=on || selected ? "#202321" : "#65685f";
+    let name=i==20 ? "SUB LEVEL" : (i==21 ? "FX MIX" : "SWEEP");
+    label(x,479,name,14,1,ink,0);
+    label(x+209,479,valueName(i,p),15,2,ink,2);
+    let w=truncInt(209.0*(getVal(i,p)-lo(i,p))/(hi(i,p)-lo(i,p)));
+    box(x-3,503,215,8,4,"#3e423a","#575b51");
+    line(x,507,x+w,507,4,on ? "#ff632e" : "#a8ac9e");
+    box(x+w-7,495,15,24,3,"#535650","#1e211c");
+    line(x+w,500,x+w,514,2,selected ? "#ff632e" : "#fcf8ec");
+}
+function key(x,y,w,h,name,style,down) {
+    let top=style==2 ? "#ff783d" : style==1 ? "#484b45" : "#f8f7ed";
+    let base=style==2 ? "#ec4716" : style==1 ? "#242622" : "#d9d8cb";
+    let ink=style==1 ? "#f9f8ed" : "#181a16";
+    let d=down ? 3 : 0;
+    box(x,y,w,h,6,"#2f312c","#151713");
+    box(x+2,y+2+d,w-4,h-7,4,top,base);
+    label(x+w/2,y+h/2-2+d,name,h>85 ? (style==2 ? 29 : 18) : 14,1,ink,1);
+}
+function face(p,position,flash,focus,down,status) {
+    let ink="#22251f";
+    let muted="#626459";
+    let cream="#e9e7da";
+    let lit="#befb91";
+    let rust="#f4511e";
+    box(0,0,1040,764,0,"#343832","#10120f");
+    box(14,11,1012,740,15,"#fcfbf2","#94948b");
+    box(16,14,1008,733,13,"#eeede2","#dcdacd");
+    for (let i=0;i<4;i++) {
+        let x=i%2==0 ? 34 : 1006;
+        let y=i<2 ? 33 : 728;
+        disk(x,y,8,"#55564d","#efeee3");
+        disk(x,y,6,"#fffdf4","#9d9c92");
+        line(x-3,y+3,x+3,y-3,2,"#56584e");
+    }
+    for (let k=0;k<6;k++) {
+        line(56+k*9,93,76+k*9,51,6,rust);
+    }
+    label(129,72,"MUTANT",44,3,ink,0);
+    disk(373,66,14,ink,ink);
+    label(373,66,"i",19,2,cream,1);
+    label(53,116,"WT AM     /     WAVETABLE OSCILLATOR",15,1,ink,0);
+    label(53,144,"OCTAVE",12,1,muted,0);
+    label(167,144,"MODULATION",12,1,muted,0);
+    for (let i=0;i<3;i++) {
+        let on=i==0 ? p.subOn!=0 : p.effect==i;
+        key(52+114*i,158,108,46,i==0 ? "SUB -1" : (i==1 ? "FLANGE" : "PHASER"),on ? 1 : 0,down==6+i);
+        if (on) disk(64+114*i,180,3.5,"#ff9864",rust);
+    }
+    box(413,38,575,171,11,"#77776f","#f9f8ec");
+    box(415,40,571,166,10,"#32352f","#171a15");
+    box(423,48,555,150,6,"#0e1b14","#14291e");
+    let id=slot(p);
+    let n=sizeOf(id);
+    let a=beginCell(n,p.head);
+    let b=endCell(n,a,p.tail);
+    let name=id<23 ? waveName(id) : join(two(id+1),join("  ",waveName(id)));
+    label(440,69,name,19,2,lit,0);
+    label(705,69,join(number(b-a)," CELLS"),15,2,"#89b989",1);
+    label(961,69,p.loop!=0 ? "LOOP" : "ONE SHOT",15,2,lit,2);
+    let l=truncInt(440+520.0*a/n);
+    let r=truncInt(440+520.0*b/n);
+    box(l,86,r-l+1,77,0,"#20392b","#20392b");
+    for (let i=0;i<=16;i++) line(440+i*32.5,86,440+i*32.5,163,1,"#2e4a36");
+    line(440,124,960,124,1,"#547456");
+    wave(id,l,r);
+    line(l,84,l,165,2,lit);
+    line(r,84,r,165,2,lit);
+    line(l,85,l+6,85,3,lit);
+    line(r-6,164,r,164,3,lit);
+    if (position>=0) {
+        let cursor=440+520.0*position/n;
+        line(cursor,84,cursor,166,2.4,"#fffde6");
+    }
+    disk(445,181,4,flash!=0 ? "#f0ffd7" : "#59835b",flash!=0 ? lit : "#59835b");
+    label(460,181,p.speed==0 ? "PAUSED  /  ZERO SPEED" : status,14,2,lit,0);
+    label(961,181,valueName(1,p),14,2,lit,2);
+    line(53,226,986,226,1.5,ink);
+    line(700,243,700,438,1,"#a9a99d");
+    for (let i=0;i<6;i++) dial(i,p,focus==i);
+    line(53,454,986,454,1.5,ink);
+    for (let i=20;i<=22;i++) slider(i,p,focus==i);
+    key(786,470,200,52,"AM LOCK",p.lockOn ? 1 : 0,down==23);
+    disk(806,495,4,p.lockOn ? "#ff9864" : "#86897c",p.lockOn ? "#ff9864" : "#86897c");
+    line(53,538,986,538,1.5,ink);
+    label(55,564,"CLOCK IN",14,1,ink,0);
+    label(539,564,p.source==3 ? "PULSE   /   INPUT 1" : p.source==2 ? "MIDI   /   24 PPQN" : p.source==1 ? "INTERNAL" : "FREE",13,2,muted,2);
+    for (let i=0;i<4;i++) key(55+i*121,587,116,45,i==0 ? "MANUAL" : i==1 ? "INT" : i==2 ? "MIDI" : "PULSE",p.source==i ? 1 : 0,down==i+9);
+    for (let i=0;i<2;i++) {
+        let x=55+160*i;
+        let enabled=i==0 ? (p.source==1 || p.source==3) : p.source!=0;
+        box(x,645,152,55,5,enabled ? "#242722" : "#cccbbf",enabled ? "#242722" : "#cccbbf");
+        let c=enabled ? lit : muted;
+        label(x+76,659,i==0 ? (p.source==3 ? "THRESHOLD" : "TEMPO") : (p.source==3 ? "DIVIDE" : "RATE"),11,1,c,1);
+        let val=i==0 ? (p.source==3 ? join(number(p.threshold),"%") : join(number(p.bpm)," BPM")) : (p.source==3 ? join("/",number(1<<p.div)) : join("1/",number(4<<p.div)));
+        label(x+76,682,enabled ? val : "—",17,2,c,1);
+        if (enabled) {
+            label(x+13,675,"-",18,2,c,1);
+            label(x+139,675,"+",18,2,c,1);
+        }
+    }
+    key(377,645,157,56,p.run!=0 ? "DISARM" : (p.source==1 ? "START" : p.source==0 ? "FREE" : "ARM"),p.run!=0 ? 2 : 1,down==15);
+    label(574,564,"PERFORM",14,1,ink,0);
+    line(555,556,555,700,1,"#aaa99e");
+    key(574,587,108,113,"LOOP",p.loop!=0 ? 1 : 0,down==16);
+    disk(628,611,5,p.loop!=0 ? "#e4ffc0" : "#8e9185",p.loop!=0 ? "#94ea46" : muted);
+    key(691,587,108,113,"STOP",1,down==18);
+    box(740,606,10,10,1,cream,cream);
+    key(808,587,179,113,"BANG!",2,down==17);
+    disk(897,611,5,flash!=0 ? "#f5ffed" : "#ac3512",flash!=0 ? lit : "#782307");
+    label(55,725,"1–9  NEW WAVES     B  SUB     F  FLANGE     P  PHASER     R  AM LOCK",12,2,muted,0);
+    label(986,725,"SPACE  BANG     L  LOOP     ESC  STOP",12,2,ink,2);
+}
+
+let context,node,scope,initiating,port,access,input,stream,requestId=0,chosenMidi="",chosenPulse="",audioFailed=false;
+const meter=new Float32Array(32);
+let down=-1,focus=-1,y0=0,x0=0,startValue=0,flash=0,pos=-1,locked=false,dirty=true;
+function warn(t=""){const w=document.getElementById("warning");w.textContent=t;w.style.display=t?"block":"none";dirty=true}
+function draw(){
+  if(scope){
+    scope.getFloatTimeDomainData(meter);const raw=meter[31],bits=Math.floor(raw),a=Math.round((raw-bits)*65536)-1;
+    if(a!==pos||flash!==(bits&1)||locked!==!!(bits&2))dirty=true;
+    pos=a;flash=bits&1;locked=!!(bits&2)
+  }
+  if(dirty){
+    let state=audioFailed?'AUDIO ERROR':p.run?(p.source===1?'INTERNAL':(locked?'SYNC  /  ':'WAIT  /  ')+(p.source===2?'MIDI':'PULSE')):pos>=0?'PLAYING':context?'READY':'PRESS BANG TO PLAY';
+    face(p,pos,flash,focus,down,state);dirty=false;
+  }
+  requestAnimationFrame(draw)
+}
+function resize(){const s=Math.min(devicePixelRatio*el.clientWidth/1040,3);el.width=Math.round(1040*s);el.height=Math.round(764*s);c.setTransform(s,0,0,s,0,0);dirty=true}
+new ResizeObserver(resize).observe(el);resize();draw();
+async function startAudio(){
+  if(!context)context=new AudioContext({latencyHint:'interactive'});
+  if(context.state!=='running')await context.resume();
+  if(!node){
+    if(!initiating)initiating=(async()=>{
+      await context.audioWorklet.addModule("data:text/javascript;charset=utf-8,"+encodeURIComponent("const uint16_t=x=>x&65535, uint8_t=x=>x&255, truncInt=Math.trunc, wide=x=>x, readCell=(d,i)=>d[i];\nfunction makeEngine(){ return {v:{pos:0,phase:0,active:false,remainder:0,cycles:0,delta:0},source:0,armed:false,transport:true,rate:48000,div:2,clock:0,hits:0,pulseCount:0,guard:0,high:false,timeout:0,pulseFlash:0,hp:0,prev:0,gain:0,target:0,\n subMix:0,subTarget:0,subHP:0,oldSub:0,last:0,flange:0,phaser:0,fTarget:0,pTarget:0,lfo:0,lfoStep:0,\n ring:new Float64Array(2048),poles:new Float64Array(4),feedback:0,write:0,filled:0}; }\n\nfunction strike(v) {\n    v.pos = wide(v.first) << 14;\n    v.phase = v.inc;\n    v.active = true;\n}\n\nfunction shape(raw,phase) {\n    let a = phase >> 8;\n    let tri = a < 128 ? a : 255 - a;\n    let byte = raw < 128 ? raw : raw - 256;\n    // Signed-byte product, arithmetic shift and PWM wrap from MSG Wavetable AM.\n    return (((byte * tri) >> 6) & 255) - 128;\n}\n\nfunction tick(v,data,offset) {\n    if (!v.active) return 0;\n    let cell = v.pos >> 14;\n    // The MSG modulator advances on source cells, including skipped cells.\n    let out = shape(readCell(data,offset+cell), v.phase);\n    v.pos += v.step;\n    let crossed = (v.pos >> 14) - cell;\n    if (crossed) v.phase = (v.phase + crossed*v.inc) & 65535;\n    if ((v.pos >> 14) >= v.end) {\n        if (v.loop) v.pos -= wide(v.end - v.first) << 14;\n        else v.active = false;\n    }\n    return out;\n}\n\nfunction beginCell(n,head) { return truncInt((n-10)*head/1000); }\nfunction endCell(n,first,tail) {\n    return first+10+truncInt((n-first-10)*tail/1000);\n}\nfunction amRate(color) {\n    return color<=50 ? 15+truncInt(color*85/50) : 100+(color-50)*58;\n}\nfunction ratioTop(i) {\n    return i==3 || i==6 ? 2 : i==5 || i==7 ? 3 : i==8 ? 4 : 1;\n}\nfunction ratioBottom(i) {\n    return i==0 ? 8 : i==1 ? 4 : i==2 || i==5 ? 2 : i==3 ? 3 : 1;\n}\nfunction restart(v) {\n    v.remainder=0;\n    v.cycles=0;\n    strike(v);\n}\nfunction clearSound(s) {\n    s.hp=0;\n    s.prev=0;\n    s.oldSub=0;\n    s.subHP=0;\n    s.filled=0;\n    s.feedback=0;\n    for (let i=0;i<4;i++) s.poles[i]=0;\n}\nfunction silence(s) {\n    s.v.active=false;\n    s.pulseCount=0;\n    s.clock=0;\n    s.timeout=0;\n    s.high=false;\n    s.guard=0;\n    s.pulseFlash=0;\n    clearSound(s);\n    s.lfo=0;\n    s.last=0;\n    s.subMix=s.subTarget;\n    s.flange=s.fTarget;\n    s.phaser=s.pTarget;\n}\nfunction bang(s) {\n    restart(s.v);\n    s.pulseFlash=truncInt(s.rate/14);\n    s.hits++;\n}\nfunction setupLane(v,p,n,delta) {\n    v.first=uint16_t(beginCell(n,p.head));\n    v.end=uint16_t(endCell(n,v.first,p.tail));\n    if ((v.pos>>14)<v.first || (v.pos>>14)>=v.end) v.pos=wide(v.first)<<14;\n    v.delta=delta;\n    v.inc=uint16_t(amRate(p.color));\n    v.loop=p.loop!=0;\n    v.numerator=p.lockOn!=0 ? ratioTop(p.ratio) : 0;\n    v.denominator=ratioBottom(p.ratio);\n}\nfunction configure(s,p,n,offset,rate) {\n    if (s.source!=p.source || s.armed!=(p.run!=0)) {\n        silence(s);\n        s.transport=true;\n    }\n    s.source=p.source;\n    s.rate=rate;\n    s.armed=p.run!=0;\n    s.offset=offset;\n    // Keep the original integer increment at every 0.1.0 knob setting.\n    // Fractional Q14 increments preserve the new thousandths at crawl speeds.\n    let speed=p.speed<0 ? 0 : (p.speed>1500 ? 1500 : p.speed);\n    let delta=268435456.0*speed/(1000.0*rate);\n    if (speed%10==0) delta=truncInt(delta+0.5);\n    setupLane(s.v,p,n,delta);\n    if (delta==0) clearSound(s);\n    s.subTarget=p.subOn ? p.subLevel*0.01 : 0;\n    s.fTarget=p.effect==1 ? p.mix*0.01 : 0;\n    s.pTarget=p.effect==2 ? p.mix*0.01 : 0;\n    s.lfoStep=10.0/(rate*p.sweep);\n    if (!s.v.active) {\n        s.subMix=s.subTarget;\n        s.flange=s.fTarget;\n        s.phaser=s.pTarget;\n    }\n    s.target=p.level*0.00005;\n    s.bpm=p.bpm;\n    if (s.div!=p.div) s.pulseCount=0;\n    s.div=p.div;\n    s.interval=p.source==3 ? (1<<p.div) : (24>>p.div);\n}\nfunction external(s) {\n    if (!s.armed || !s.transport || s.source<2) return;\n    if (s.pulseCount==0) bang(s);\n    s.pulseCount++;\n    if (s.pulseCount>=s.interval) s.pulseCount=0;\n    s.timeout=s.source==2 ? s.rate : 4*s.rate;\n}\nfunction midi(s,msg) {\n    if (!s.armed || s.source!=2) return;\n    if (msg==248) external(s);\n    if (msg==250 || msg==252 || msg==242 || msg==255) {\n        silence(s);\n        s.transport=msg==250;\n    }\n    if (msg==251) s.transport=true;\n}\nfunction pulse(s,x,threshold) {\n    if (s.guard>0) s.guard--;\n    if (x<=threshold*0.003) s.high=false;\n    if (!s.high && x>=threshold*0.01) {\n        s.high=true;\n        if (s.guard==0) {\n            external(s);\n            s.guard=truncInt(s.rate/100);\n        }\n    }\n}\nfunction readLane(v,data,offset) {\n    if (!v.active) return 0;\n    let cell=v.pos>>14;\n    if (v.numerator!=0) {\n        // Derive the AM phase from the actual slice. 24 is a common multiple\n        // of the ratio denominators, so even the ten-cell window never drifts.\n        let length=v.end-v.first;\n        let count=(v.cycles%v.denominator)*length+cell-v.first;\n        v.phase=uint16_t(truncInt(65536.0*count*v.numerator/(length*v.denominator)));\n    }\n    v.remainder+=v.delta;\n    v.step=wide(truncInt(v.remainder));\n    v.remainder-=v.step;\n    let x=tick(v,data,offset);\n    if ((v.pos>>14)<wide(cell)) v.cycles=(v.cycles+1)%24;\n    return x;\n}\nfunction approach(current,target) {\n    let diff=target-current;\n    return diff<0.000001 && diff>-0.000001 ? target : current+0.004*diff;\n}\nfunction bassWave(v) {\n    if (!v.active) return 0;\n    // Each pass plays half of a rounded wave. Follow the actual slice, with\n    // the same retrigger every time, even while the head or tail is moving.\n    let t=(v.pos/16384.0-v.first)/(v.end-v.first);\n    return 4*t*(1-t)*(v.cycles%2==0 ? 1 : -1);\n}\nfunction allPass(s,stage,x,k) {\n    let a=(k-1)/(k+1);\n    let y=a*x+s.poles[stage];\n    s.poles[stage]=x-a*y;\n    return y;\n}\nfunction effects(s,x) {\n    s.flange=approach(s.flange,s.fTarget);\n    s.phaser=approach(s.phaser,s.pTarget);\n    if (s.flange==0 && s.phaser==0) {\n        if (s.filled!=0) {\n            s.filled=0;\n            s.feedback=0;\n            for (let i=0;i<4;i++) s.poles[i]=0;\n        }\n        return x;\n    }\n    let f=s.lfo<0.5 ? s.lfo*2 : 2-s.lfo*2;\n    let u=f*f*(3-2*f);\n    s.lfo+=s.lfoStep;\n    if (s.lfo>=1) s.lfo-=1;\n    // Read only samples written since the most recent stop or freeze.\n    let delay=s.rate*(0.00055+0.00475*u);\n    let n=truncInt(delay);\n    let index=(s.write-n)&2047;\n    let a=s.filled>=n ? s.ring[index] : 0;\n    let b=s.filled>n ? s.ring[(index-1)&2047] : 0;\n    let comb=a+(delay-n)*(b-a);\n    s.ring[s.write]=x+0.52*comb;\n    s.write=(s.write+1)&2047;\n    if (s.filled<2048) s.filled++;\n    // Stagger the four all-pass stages to move two broad notches together.\n    let k=3.141592653589793*(95+1380*u*u)/s.rate;\n    let y=allPass(s,0,x+0.33*s.feedback,k*0.66);\n    y=allPass(s,1,y,k);\n    y=allPass(s,2,y,k*1.58);\n    s.feedback=allPass(s,3,y,k*2.52);\n    return x*(1-0.8*(s.flange+s.phaser))+s.flange*comb*0.87+s.phaser*s.feedback*0.95;\n}\nfunction sample(s,data) {\n    if (s.pulseFlash>0) s.pulseFlash--;\n    if (s.armed && s.source==1) {\n        if (s.clock<=0) {\n            bang(s);\n            s.clock+=s.rate*60.0/(s.bpm*(1<<s.div));\n        }\n        s.clock-=1;\n    }\n    if (s.timeout>0 && --s.timeout==0) silence(s);\n    if (s.v.delta==0) {\n        // Pause all read heads. Fade the last output to exact digital silence.\n        s.hp=0;\n        s.prev=0;\n        s.gain=0;\n        s.last*=0.96;\n        if (s.last<0.000001 && s.last>-0.000001) s.last=0;\n        return s.last;\n    }\n    let sub=bassWave(s.v);\n    let x=readLane(s.v,data,s.offset);\n    s.hp=x-s.prev+0.9975*s.hp;\n    s.prev=x;\n    s.gain+=0.005*(s.target-s.gain);\n    s.subHP=sub-s.oldSub+0.9985*s.subHP;\n    s.oldSub=sub;\n    s.subMix=approach(s.subMix,s.subTarget);\n    // Add bass after the moving filters so the foundation stays centred.\n    let y=(effects(s,s.hp)*(1-0.24*s.subMix)+105*s.subMix*s.subHP)*s.gain;\n    s.last=y>0.92 ? 0.92 : (y< -0.92 ? -0.92 : y);\n    return s.last;\n}\nclass MutantProcessor extends AudioWorkletProcessor {\n  constructor(options) {\n    super();\n    const o=options.processorOptions;\n    this.s=makeEngine();\n    this.pcm=o.pcm;\n    this.index=o.index;\n    this.port.onmessage=e=>{\n      const m=e.data, s=this.s;\n      if (m.patch) {\n        this.p=m.patch;\n        const t=this.index[m.id];\n        configure(s,this.p,t.size,t.offset,sampleRate);\n      }\n      if (m.action===17) bang(s);\n      if (m.action===18) silence(s);\n      if (m.midi) midi(s,m.midi);\n    };\n  }\n  process(inputs,outputs) {\n    const s=this.s, buf=outputs[0][0], info=outputs[1][0], input=inputs[0][0];\n    for (let k=0;k<buf.length;k++) {\n      if (s.armed && s.source===3) pulse(s,input ? input[k] : 0,this.p.threshold);\n      buf[k]=sample(s,this.pcm);\n      // Local control signal on a separate, inaudible output. No audio-thread messages.\n      info[k]=(s.v.active ? (1+(s.v.pos>>14))/65536 : 0)+(s.pulseFlash ? 1 : 0)+(s.timeout ? 2 : 0);\n    }\n    return true;\n  }\n}\nregisterProcessor(\"mutant\",MutantProcessor);\n"));
+      node=new AudioWorkletNode(context,'mutant',{numberOfInputs:1,numberOfOutputs:2,outputChannelCount:[1,1],processorOptions:{pcm,index:tables}});
+      node.onprocessorerror=()=>{audioFailed=true;warn("Audio processor stopped. Reload this file to restart.")};
+      node.connect(context.destination,0);scope=context.createAnalyser();scope.fftSize=32;node.connect(scope,1);
+      const muted=context.createGain();muted.gain.value=0;scope.connect(muted).connect(context.destination);
+    })();
+    await initiating;
+  }
+  audioFailed=false;
+}
+function send(action=-1){dirty=true;if(node)node.port.postMessage({patch:p,id:slot(p),action})}
+function detach(){
+  requestId++;
+  if(port){port.onmidimessage=null;port.onstatechange=null;port.close();port=null}
+  if(input){input.disconnect();input=null}
+  if(stream){for(const t of stream.getTracks())t.stop();stream=null}
+}
+function lost(){detach();p.run=0;send(18);warn("External input disconnected. Select an available input and arm again.")}
+async function arm(generation){
+  if(p.source===2){
+    if(!navigator.requestMIDIAccess)throw Error('Web MIDI unavailable. Try Edge or Chrome.');
+    access=await navigator.requestMIDIAccess({sysex:false});
+    if(generation!==requestId)return;
+    const available=[...access.inputs.values()].filter(i=>i.state==='connected');
+    port=available.find(i=>i.id===chosenMidi)||available[0];
+    if(!port)throw Error('No MIDI input found. Connect a MIDI device and arm again.');
+    chosenMidi=port.id;
+    port.onmidimessage=e=>node.port.postMessage({midi:e.data[0]});
+    port.onstatechange=e=>{if(e.target===port&&port.state==='disconnected')lost()};
+  } else if(p.source===3){
+    const constraints={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
+    if(chosenPulse)constraints.deviceId={exact:chosenPulse};
+    const s=await navigator.mediaDevices.getUserMedia({audio:constraints});
+    if(generation!==requestId){s.getTracks().forEach(t=>t.stop());return}
+    stream=s;stream.getAudioTracks()[0].onended=lost;
+    input=context.createMediaStreamSource(stream);input.connect(node);
+  }
+}
+async function press(i){
+  if(i===19){
+    help.showModal();devices.replaceChildren(new Option("Default / first available",""));
+    if(p.source===2&&access)for(let a of access.inputs.values())devices.add(new Option(a.name,a.id));
+    if(p.source===3&&navigator.mediaDevices)for(let a of await navigator.mediaDevices.enumerateDevices())if(a.kind==='audioinput'&&a.deviceId)devices.add(new Option(a.label||'Audio input',a.deviceId));
+    devices.value=p.source===2?chosenMidi:chosenPulse;devices.disabled=p.source<2;return;
+  }
+  const old=p.source;choose(i,p);dirty=true;
+  if(i===18||p.source!==old||(i===15&&!p.run)){detach();warn();send(18);return}
+  if(i!==17&&i!==15){send();return}
+  let generation=requestId;
+  try{
+    warn();await startAudio();
+    if(generation!==requestId)return;
+    if(i===15&&p.run)await arm(generation);
+    if(generation===requestId)send(i);
+  }catch(e){if(generation!==requestId)return;detach();p.run=0;send(18);audioFailed=!node;initiating=null;warn('Cannot start. '+e.message)}
+}
+devices.onchange=()=>{if(p.source===2)chosenMidi=devices.value;else chosenPulse=devices.value;press(18)};
+function xy(e){let r=el.getBoundingClientRect();return [(e.clientX-r.left)*1040/r.width,(e.clientY-r.top)*764/r.height]}
+const knob=i=>i>=0&&(i<6||i===13||i===14||i>=20&&i<=22);
+el.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  const [x,y]=xy(e);down=hit(x,y,p);dirty=true;
+  if(down<0)return;
+  el.setPointerCapture(e.pointerId);
+  if(knob(down)){
+    y0=y;x0=x;startValue=getVal(down,p);focus=down;
+    if(down>=20){setVal(down,p,slideVal(down,x,p));send()}
+    else if(down>=13){let j=x-(down===13?131:291);if(Math.abs(j)>40){startValue+=Math.sign(j);setVal(down,p,startValue);send()}}
+  }else press(down)
+};
+el.onpointermove=e=>{
+  if(!e.isPrimary)return;const [x,y]=xy(e);let i=hit(x,y,p);
+  el.style.cursor=knob(i)?(i>=20?'ew-resize':'ns-resize'):i>=0?'pointer':'default';
+  if(knob(down)){
+    const v=down>=20?slideVal(down,x,p):dragVal(down,startValue,y0-y+(x-x0)*.35,e.shiftKey,p);
+    setVal(down,p,v);send()
+  }
+};
+el.onlostpointercapture=()=>{down=focus=-1;dirty=true};
+el.ondblclick=e=>{const i=hit(...xy(e),p);if(knob(i)){setVal(i,p,i===4&&p.lockOn?4:i===13&&p.source===3?20:i===14&&p.source===3?0:getVal(i,defaults));send()}};
+el.onwheel=e=>{let i=hit(...xy(e),p);if(knob(i)){e.preventDefault();setVal(i,p,getVal(i,p)-Math.sign(e.deltaY)*(!e.shiftKey&&(i===1||i===2||i===3)?10:1));send()}};
+window.onkeydown=e=>{
+  if(help.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  let i={Space:17,Escape:18,KeyL:16,KeyI:19,KeyB:6,KeyF:7,KeyP:8,KeyR:23}[e.code];
+  if(/^Digit[1-9]$/.test(e.code))i=23+Number(e.code[5]);
+  if(i!==undefined){e.preventDefault();press(i)}
+};
+window.addEventListener('pagehide',()=>{detach();p.run=0;send(18)});
+</script></body></html>

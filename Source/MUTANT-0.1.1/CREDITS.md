@@ -1,0 +1,15 @@
+# Credits and use
+
+**MUTANT 0.1.1** is an independent local adaptation for Esoteric Instruments. The upstream GMØ and MSG repositories credit Ross Fish / Møffenzeef Mødular and identify the material as **CC BY-NC-SA**. The derivative instrument, bundled bank and example render retain that attribution, noncommercial and share-alike designation. Upstream does not specify a version alongside those notices. Keep these credits with the files. Commercial permission has not been established. No endorsement is implied.
+
+## Source record · C
+
+- [GMØ product page](https://www.moffenzeefmodular.com/gmo) and [repository](https://github.com/moffenzeefmodular/GMO/tree/3f5be31886b78dd7e680d37101bbf11d99cb2601). Ross Fish, 2015. The [default sketch](https://github.com/moffenzeefmodular/GMO/blob/3f5be31886b78dd7e680d37101bbf11d99cb2601/Genetically_Modified_Oscillator_Euro_DEFAULT_FIRMWARE.ino#L82-L89) names the eight bell tables. In 0.1.0 their [sample headers](https://github.com/moffenzeefmodular/GMO/tree/3f5be31886b78dd7e680d37101bbf11d99cb2601/AlternateFirmware/Wavetables) supply the signed bytes at 16,384 Hz. These bell samples are absent from 0.1.1. The upstream sketch credits Tim Barrass and Mozzi.
+- [MSG product page](https://www.moffenzeefmodular.com/msg/) and [repository](https://github.com/moffenzeefmodular/MSG/tree/fed276e7f9cab1a1b79c74ac290cfe2a18e04830). Ross Fish, 2016 and 2018. [MSG II](https://github.com/moffenzeefmodular/MSG/blob/fed276e7f9cab1a1b79c74ac290cfe2a18e04830/Code/MOF-MSG-CODE-v2.0-4.6.19.ino#L581-L685) supplied the 16 tables used in the earlier MSG II bank, removed in 0.1.1. [MSG Wavetable Amplitude Modulation](https://github.com/moffenzeefmodular/MSG/blob/fed276e7f9cab1a1b79c74ac290cfe2a18e04830/Code/MSG_Wavetable_Amplitude_Modulation.ino#L625-L751) supplies the triangle phase accumulator, signed multiplication and 23 selectable tables. David Johnson-Davies's [Audio Sample Player](http://www.technoblogy.com/show?QBB) and [waveform generation](http://www.technoblogy.com/show?QVN) are credited in the sketches under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Microchip ATtiny85 datasheet](https://ww1.microchip.com/downloads/en/devicedoc/atmel-2586-avr-8-bit-microcontroller-attiny25-attiny45-attiny85_datasheet.pdf) and [MIDI timing messages](https://midi.org/about-midi-part-3midi-messages) informed the fit and transport work.
+
+## Changes · C
+
+The player retains the GMØ-inspired slice controls and the MSG Wavetable Amplitude Modulation calculation. It uses the 23 selectable MSG AM waves in order, including the two 226-byte tables at 10 and 11. The other 21 have 238 bytes. The unselectable 24th declaration in the original sketch is omitted.
+
+For 0.1.1, Esoteric Instruments created nine new 238-sample waveforms using harmonic sums, phase modulation and saturation. No recordings or third-party sample packs were used for waves 24–32. See tools/bank.py for the formulas. The player adds an optional octave-down voice, relative AM ratios, flanger and phaser, and a revised Speed control. The clock, display, host adapters, demos, build scripts and tests were created for this adaptation.

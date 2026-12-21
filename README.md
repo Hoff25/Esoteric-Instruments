@@ -1,8 +1,8 @@
 # Esoteric Instruments
 
-**[Latest devices by format](Latest)** · Windows VST3, standalone apps and offline browser players. [Download the three folders together](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r3/Esoteric-Instruments-Devices.zip).
+**[Latest devices by format](Latest)** · Windows VST3, standalone apps and offline browser players. [Download the three folders together](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/Esoteric-Instruments-Devices.zip).
 
-Eleven instruments and effects for Windows x64. This archive contains 32 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
+Eleven instruments and effects for Windows x64. This archive contains 33 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
 
 **Try a groove** · Download Tribalist 0.4.1 below, extract the ZIP, turn the volume down and open Tribalist.exe. Press Space to play and F1 for lessons. Animalist 0.4.1 uses the same keys for its voice experiments.
 
@@ -30,6 +30,7 @@ Eleven instruments and effects for Windows x64. This archive contains 32 standal
 | Feedback Matrix | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Feedback-Matrix-0.1.0-Standalone.zip) | — | [Code](Source/Feedback-Matrix-0.1.0) |
 | Feedback Matrix | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Feedback-Matrix-0.1.1-Standalone.zip) | — | [Code](Source/Feedback-Matrix-0.1.1) |
 | MUTANT | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/MUTANT-0.1.0-Standalone.zip) | — | [Code](Source/MUTANT-0.1.0) |
+| MUTANT | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/MUTANT-0.1.1-Standalone.zip) | — | [Code](Source/MUTANT-0.1.1) |
 | Percussion Lab | 0.0.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.0.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.0.1-VST3.zip) | [Code](Source/Percussion-Lab-0.0.1) |
 | Percussion Lab | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.1.0-Standalone.zip) | — | [Code](Source/Percussion-Lab-0.1.0) |
 | Percussion Lab | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.1.1-Standalone.zip) | — | [Code](Source/Percussion-Lab-0.1.1) |
@@ -53,10 +54,10 @@ Eleven instruments and effects for Windows x64. This archive contains 32 standal
 - **ACID CORE** · In 0.3.2, use Options → Load a saved state and select the included groove.
 - **Percussion Lab** · In 0.4.1, load the Full kit 150 preset. The earliest build is a click test.
 - **Feedback Matrix** · Keep the demo WAV beside the executable. Press Space to play and follow QUICK-START.txt.
-- **MUTANT** · [Both players and source](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r3/MUTANT-0.1.0.zip) · [Offline HTML](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/MUTANT-0.1.0.html) · [150 BPM demo](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r3/MUTANT-150-BPM.wav). Press Space to trigger, L to loop and Esc to stop.
+- **MUTANT 0.1.1** · [Download both players, sounds and source](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/MUTANT-0.1.1.zip) · [Offline HTML](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/MUTANT-0.1.1.html) · [150 BPM comparison](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/MUTANT-150-BPM.wav) · [Original 0.1.0](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r3/MUTANT-0.1.0.zip). Press 2, R, B, then Space to try the new sound.
 - **Virtualtribe** · Start with 0.3.1 and press Space. The 0.4.0 prototype is a separate experiment.
 - **Callsign** · Speech generates its own sounds. Two later sample experiments are omitted pending audio clearance.
 
 ## Source and licences
 
-[Anarchist](https://github.com/Cult-of-23/Anarchist) is included as supplied. Its repository specifies no licence. MUTANT adapts GMØ and MSG by Ross Fish / Møffenzeef Mødular under their [CC BY-NC-SA designation](Source/MUTANT-0.1.0/CREDITS.md). The remaining applications are distributed under [AGPL version 3 only](Licenses/AGPL-3.0.md). Individual components retain their own licences, including MIT where marked. See [third-party notices](Licenses), the [JUCE source archive](Source/JUCE-9.0.6.zip) and [build instructions](BUILD.md). The source snapshots omit development history and private records. On 21 December 2026 identifying details were removed from test comments. The program binaries are unchanged.
+[Anarchist](https://github.com/Cult-of-23/Anarchist) is included as supplied. Its repository specifies no licence. MUTANT adapts GMØ and MSG by Ross Fish / Møffenzeef Mødular under their [CC BY-NC-SA designation](Source/MUTANT-0.1.1/CREDITS.md). The remaining applications are distributed under [AGPL version 3 only](Licenses/AGPL-3.0.md). Individual components retain their own licences, including MIT where marked. See [third-party notices](Licenses), the [JUCE source archive](Source/JUCE-9.0.6.zip) and [build instructions](BUILD.md). The source snapshots omit development history and private records. On 21 December 2026 identifying details were removed from test comments. The program binaries are unchanged.

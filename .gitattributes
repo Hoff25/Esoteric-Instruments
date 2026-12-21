@@ -3,3 +3,6 @@
 /Source/MUTANT-0.1.0/** -text
 /Source/MUTANT-0.1.0/data/*.pcm binary
 /Latest/Browser/MUTANT-0.1.0.html -text
+/Source/MUTANT-0.1.1/** -text
+/Source/MUTANT-0.1.1/data/*.pcm binary
+/Latest/Browser/MUTANT-0.1.1.html -text

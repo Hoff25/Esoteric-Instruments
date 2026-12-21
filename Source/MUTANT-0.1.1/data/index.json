@@ -1,0 +1,162 @@
+[
+  {
+    "offset": 0,
+    "size": 238,
+    "name": "AM 01"
+  },
+  {
+    "offset": 238,
+    "size": 238,
+    "name": "AM 02"
+  },
+  {
+    "offset": 476,
+    "size": 238,
+    "name": "AM 03"
+  },
+  {
+    "offset": 714,
+    "size": 238,
+    "name": "AM 04"
+  },
+  {
+    "offset": 952,
+    "size": 238,
+    "name": "AM 05"
+  },
+  {
+    "offset": 1190,
+    "size": 238,
+    "name": "AM 06"
+  },
+  {
+    "offset": 1428,
+    "size": 238,
+    "name": "AM 07"
+  },
+  {
+    "offset": 1666,
+    "size": 238,
+    "name": "AM 08"
+  },
+  {
+    "offset": 1904,
+    "size": 238,
+    "name": "AM 09"
+  },
+  {
+    "offset": 2142,
+    "size": 226,
+    "name": "AM 10"
+  },
+  {
+    "offset": 2368,
+    "size": 226,
+    "name": "AM 11"
+  },
+  {
+    "offset": 2594,
+    "size": 238,
+    "name": "AM 12"
+  },
+  {
+    "offset": 2832,
+    "size": 238,
+    "name": "AM 13"
+  },
+  {
+    "offset": 3070,
+    "size": 238,
+    "name": "AM 14"
+  },
+  {
+    "offset": 3308,
+    "size": 238,
+    "name": "AM 15"
+  },
+  {
+    "offset": 3546,
+    "size": 238,
+    "name": "AM 16"
+  },
+  {
+    "offset": 3784,
+    "size": 238,
+    "name": "AM 17"
+  },
+  {
+    "offset": 4022,
+    "size": 238,
+    "name": "AM 18"
+  },
+  {
+    "offset": 4260,
+    "size": 238,
+    "name": "AM 19"
+  },
+  {
+    "offset": 4498,
+    "size": 238,
+    "name": "AM 20"
+  },
+  {
+    "offset": 4736,
+    "size": 238,
+    "name": "AM 21"
+  },
+  {
+    "offset": 4974,
+    "size": 238,
+    "name": "AM 22"
+  },
+  {
+    "offset": 5212,
+    "size": 238,
+    "name": "AM 23"
+  },
+  {
+    "offset": 5450,
+    "size": 238,
+    "name": "HOLLOW"
+  },
+  {
+    "offset": 5688,
+    "size": 238,
+    "name": "RUBBER"
+  },
+  {
+    "offset": 5926,
+    "size": 238,
+    "name": "REED"
+  },
+  {
+    "offset": 6164,
+    "size": 238,
+    "name": "TINE"
+  },
+  {
+    "offset": 6402,
+    "size": 238,
+    "name": "VOWEL"
+  },
+  {
+    "offset": 6640,
+    "size": 238,
+    "name": "RAZOR"
+  },
+  {
+    "offset": 6878,
+    "size": 238,
+    "name": "BOTTLE"
+  },
+  {
+    "offset": 7116,
+    "size": 238,
+    "name": "WIRE"
+  },
+  {
+    "offset": 7354,
+    "size": 238,
+    "name": "COIL"
+  }
+]

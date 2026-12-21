@@ -2,7 +2,7 @@
 
 For Anarchist, follow its [Linux cross-build instructions](Source/Anarchist-0.3.1/README.md). It does not use JUCE.
 
-For MUTANT, follow the [Windows, browser and ATtiny85 instructions](Source/MUTANT-0.1.0/BUILD.md). Both players use the same source and sound bank. The browser build needs Python 3.
+For MUTANT, follow the [Windows, browser and ATtiny85 instructions](Source/MUTANT-0.1.1/BUILD.md). Both players use the same source and sound bank. The browser build needs Python 3.
 
 For the RIFT and Virtualtribe browser editions, use Node.js 24 in the matching Source/Browser folder. Run `node deck/build.mjs` for RIFT (out/Rift-0.1.0.html) or `node web/build.mjs` for Virtualtribe (web/dist/index.html). Neither needs npm dependencies.
 

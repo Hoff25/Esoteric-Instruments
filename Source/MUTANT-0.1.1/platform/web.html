@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUTANT · WT AM 0.1.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 40% 14%,#393b36,#151715 78%);color:#e8e7d8;display:grid;place-items:center;font:16px/1.5 "Segoe UI",sans-serif}main{width:min(97vw,1340px,131vh);position:relative;margin:1vh 0}canvas{display:block;width:100%;aspect-ratio:1040/764;border-radius:1.6%;box-shadow:0 20px 50px #0009,0 5px 8px #000a;touch-action:none;user-select:none;outline:none}
+dialog{background:#eeede2;color:#272821;width:min(93vw,590px);border:0;border-radius:10px;padding:24px 30px;box-shadow:0 8px 64px #000a}dialog::backdrop{background:#0009}h2{font:900 24px "Arial Black",sans-serif;margin:0 0 15px}p{margin:12px 0}button,select{font:inherit;border:0;padding:7px 12px;border-radius:4px;background:#23261f;color:#f5f4e3}button{cursor:pointer;float:right}a{color:#783218}small{display:block;clear:both;font-size:13px}select{max-width:100%}#warning{display:none;background:#fff2ce;color:#421d11;padding:8px 14px;border-radius:5px;margin:12px 0}
+</style></head>
+<body><main><canvas width="1040" height="764" tabindex="0" aria-label="Mutant WT AM oscillator. Space to trigger, L to loop, Escape to stop. 1 to 9 choose new waves. B for sub, F for flanger, P for phaser, R for AM lock. I for instructions."></canvas><div id="warning" role="alert"></div></main>
+<dialog id="help"><button onclick="this.parentNode.close()">Close</button><h2>MUTANT / WT AM</h2>
+<p><b>Bang</b> restarts the slice. <b>Loop</b> repeats it. Turn Head to move the start, then Tail to set the length within the remaining sound. Try a short slice with a slow Speed. Stop silences and disarms the clock.</p>
+<p><b>WT AM</b> 01–23 come from MSG. Use <b>1–9</b> for the nine new waves. <b>B</b> adds an octave-down sub. <b>F</b> and <b>P</b> toggle flanger and phaser. Drag the sliders horizontally. Sweep is the time in seconds for one complete pass.</p>
+<p><b>R</b> locks the AM to the slice. Turn AM Ratio for divisions or multiples. Speed runs from silent pause to 1.500×. Shift + wheel trims by 0.001×. Double-click Speed to restore 1×.</p>
+<p><b>INT</b> starts a steady retrigger. <b>MIDI</b> accepts 24 PPQN plus transport. <b>Pulse</b> listens for positive edges on audio input 1. Use a suitable audio interface and a line-level signal. Input is never monitored. Select a source and press Arm or Start.</p>
+<label for="devices">External input</label> <select id="devices"></select>
+<p>Click the sides of a clock value or drag up and down. Press I for help. Use a current Edge or Chrome for audio and MIDI. Your browser may require permission or a secure origin.</p>
+<small>Local noncommercial adaptation · CC BY-NC-SA · Ross Fish / Møffenzeef Mødular <a target="_blank" rel="noopener" href="https://github.com/moffenzeefmodular/GMO">GMØ</a> and <a target="_blank" rel="noopener" href="https://github.com/moffenzeefmodular/MSG">MSG</a>. Original sketches credit David Johnson-Davies (CC BY 4.0) and Tim Barrass (Mozzi). Windowing, DSP adaptation, clock and UI by Esoteric Instruments.</small></dialog>
+<script>
+"use strict";
+const tables=@@INDEX@@,pcm=Uint8Array.from(atob('@@BANK@@'),x=>x.charCodeAt(0));
+@@CORE@@
+const defaults={specimen:0,speed:1000,head:0,tail:1000,color:61,level:52,bpm:135,div:2,source:0,loop:1,run:0,threshold:20,subOn:0,subLevel:55,effect:0,mix:48,sweep:32,lockOn:0,ratio:4};
+let p={...defaults};
+const el=document.querySelector("canvas"), c=el.getContext("2d"),help=document.querySelector('#help'),devices=document.querySelector('#devices');
+const absNum=Math.abs,sinNum=Math.sin,cosNum=Math.cos,number=String,join=(a,b)=>a+b,two=n=>String(n).padStart(2,'0'),decimal=(n,d)=>(n/d).toFixed(d===1000?3:1),waveName=i=>tables[i].name,sizeOf=i=>tables[i].size;
+function grad(y,h,a,b){if(a===b)return a;let g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function line(x,y,r,b,w,color){c.beginPath();c.moveTo(x,y);c.lineTo(r,b);c.lineWidth=w;c.strokeStyle=color;c.stroke()}
+function box(x,y,w,h,r,a,b){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=grad(y,h,a,b);c.fill()}
+function disk(x,y,r,a,b){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=grad(y-r,r*2,a,b);c.fill()}
+function label(x,y,t,z,f,col,align){c.font=(f===3?'900 ': 'bold ')+z+'px '+(f===2?'Consolas,monospace':f===3?'"Arial Black",Arial,sans-serif':'Arial,sans-serif');c.textBaseline='middle';c.textAlign=['left','center','right'][align];c.fillStyle=col;c.fillText(t,x,y+1)}
+function wave(id,l,r){
+  const t=tables[id];let last=124;
+  for(let i=0;i<520;i++){
+    let j=Math.floor(t.size*i/520),end=Math.max(j+1,Math.floor(t.size*(i+1)/520)),a=255,b=0;
+    for(;j<end;j++){let v=pcm[t.offset+j];a=Math.min(a,v);b=Math.max(b,v)}
+    let x=i+440,h=124-(b-128)*.28,d=124-(a-128)*.28,col=x>=l&&x<=r?'#befb91':'#607e60';
+    line(x-1,last,x,h,1.35,col);if(d!==h)line(x,h,x,d,1,col);last=d;
+  }
+}
+@@PANEL@@
+let context,node,scope,initiating,port,access,input,stream,requestId=0,chosenMidi="",chosenPulse="",audioFailed=false;
+const meter=new Float32Array(32);
+let down=-1,focus=-1,y0=0,x0=0,startValue=0,flash=0,pos=-1,locked=false,dirty=true;
+function warn(t=""){const w=document.getElementById("warning");w.textContent=t;w.style.display=t?"block":"none";dirty=true}
+function draw(){
+  if(scope){
+    scope.getFloatTimeDomainData(meter);const raw=meter[31],bits=Math.floor(raw),a=Math.round((raw-bits)*65536)-1;
+    if(a!==pos||flash!==(bits&1)||locked!==!!(bits&2))dirty=true;
+    pos=a;flash=bits&1;locked=!!(bits&2)
+  }
+  if(dirty){
+    let state=audioFailed?'AUDIO ERROR':p.run?(p.source===1?'INTERNAL':(locked?'SYNC  /  ':'WAIT  /  ')+(p.source===2?'MIDI':'PULSE')):pos>=0?'PLAYING':context?'READY':'PRESS BANG TO PLAY';
+    face(p,pos,flash,focus,down,state);dirty=false;
+  }
+  requestAnimationFrame(draw)
+}
+function resize(){const s=Math.min(devicePixelRatio*el.clientWidth/1040,3);el.width=Math.round(1040*s);el.height=Math.round(764*s);c.setTransform(s,0,0,s,0,0);dirty=true}
+new ResizeObserver(resize).observe(el);resize();draw();
+async function startAudio(){
+  if(!context)context=new AudioContext({latencyHint:'interactive'});
+  if(context.state!=='running')await context.resume();
+  if(!node){
+    if(!initiating)initiating=(async()=>{
+      await context.audioWorklet.addModule("data:text/javascript;charset=utf-8,"+encodeURIComponent(@@WORKLET@@));
+      node=new AudioWorkletNode(context,'mutant',{numberOfInputs:1,numberOfOutputs:2,outputChannelCount:[1,1],processorOptions:{pcm,index:tables}});
+      node.onprocessorerror=()=>{audioFailed=true;warn("Audio processor stopped. Reload this file to restart.")};
+      node.connect(context.destination,0);scope=context.createAnalyser();scope.fftSize=32;node.connect(scope,1);
+      const muted=context.createGain();muted.gain.value=0;scope.connect(muted).connect(context.destination);
+    })();
+    await initiating;
+  }
+  audioFailed=false;
+}
+function send(action=-1){dirty=true;if(node)node.port.postMessage({patch:p,id:slot(p),action})}
+function detach(){
+  requestId++;
+  if(port){port.onmidimessage=null;port.onstatechange=null;port.close();port=null}
+  if(input){input.disconnect();input=null}
+  if(stream){for(const t of stream.getTracks())t.stop();stream=null}
+}
+function lost(){detach();p.run=0;send(18);warn("External input disconnected. Select an available input and arm again.")}
+async function arm(generation){
+  if(p.source===2){
+    if(!navigator.requestMIDIAccess)throw Error('Web MIDI unavailable. Try Edge or Chrome.');
+    access=await navigator.requestMIDIAccess({sysex:false});
+    if(generation!==requestId)return;
+    const available=[...access.inputs.values()].filter(i=>i.state==='connected');
+    port=available.find(i=>i.id===chosenMidi)||available[0];
+    if(!port)throw Error('No MIDI input found. Connect a MIDI device and arm again.');
+    chosenMidi=port.id;
+    port.onmidimessage=e=>node.port.postMessage({midi:e.data[0]});
+    port.onstatechange=e=>{if(e.target===port&&port.state==='disconnected')lost()};
+  } else if(p.source===3){
+    const constraints={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
+    if(chosenPulse)constraints.deviceId={exact:chosenPulse};
+    const s=await navigator.mediaDevices.getUserMedia({audio:constraints});
+    if(generation!==requestId){s.getTracks().forEach(t=>t.stop());return}
+    stream=s;stream.getAudioTracks()[0].onended=lost;
+    input=context.createMediaStreamSource(stream);input.connect(node);
+  }
+}
+async function press(i){
+  if(i===19){
+    help.showModal();devices.replaceChildren(new Option("Default / first available",""));
+    if(p.source===2&&access)for(let a of access.inputs.values())devices.add(new Option(a.name,a.id));
+    if(p.source===3&&navigator.mediaDevices)for(let a of await navigator.mediaDevices.enumerateDevices())if(a.kind==='audioinput'&&a.deviceId)devices.add(new Option(a.label||'Audio input',a.deviceId));
+    devices.value=p.source===2?chosenMidi:chosenPulse;devices.disabled=p.source<2;return;
+  }
+  const old=p.source;choose(i,p);dirty=true;
+  if(i===18||p.source!==old||(i===15&&!p.run)){detach();warn();send(18);return}
+  if(i!==17&&i!==15){send();return}
+  let generation=requestId;
+  try{
+    warn();await startAudio();
+    if(generation!==requestId)return;
+    if(i===15&&p.run)await arm(generation);
+    if(generation===requestId)send(i);
+  }catch(e){if(generation!==requestId)return;detach();p.run=0;send(18);audioFailed=!node;initiating=null;warn('Cannot start. '+e.message)}
+}
+devices.onchange=()=>{if(p.source===2)chosenMidi=devices.value;else chosenPulse=devices.value;press(18)};
+function xy(e){let r=el.getBoundingClientRect();return [(e.clientX-r.left)*1040/r.width,(e.clientY-r.top)*764/r.height]}
+const knob=i=>i>=0&&(i<6||i===13||i===14||i>=20&&i<=22);
+el.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  const [x,y]=xy(e);down=hit(x,y,p);dirty=true;
+  if(down<0)return;
+  el.setPointerCapture(e.pointerId);
+  if(knob(down)){
+    y0=y;x0=x;startValue=getVal(down,p);focus=down;
+    if(down>=20){setVal(down,p,slideVal(down,x,p));send()}
+    else if(down>=13){let j=x-(down===13?131:291);if(Math.abs(j)>40){startValue+=Math.sign(j);setVal(down,p,startValue);send()}}
+  }else press(down)
+};
+el.onpointermove=e=>{
+  if(!e.isPrimary)return;const [x,y]=xy(e);let i=hit(x,y,p);
+  el.style.cursor=knob(i)?(i>=20?'ew-resize':'ns-resize'):i>=0?'pointer':'default';
+  if(knob(down)){
+    const v=down>=20?slideVal(down,x,p):dragVal(down,startValue,y0-y+(x-x0)*.35,e.shiftKey,p);
+    setVal(down,p,v);send()
+  }
+};
+el.onlostpointercapture=()=>{down=focus=-1;dirty=true};
+el.ondblclick=e=>{const i=hit(...xy(e),p);if(knob(i)){setVal(i,p,i===4&&p.lockOn?4:i===13&&p.source===3?20:i===14&&p.source===3?0:getVal(i,defaults));send()}};
+el.onwheel=e=>{let i=hit(...xy(e),p);if(knob(i)){e.preventDefault();setVal(i,p,getVal(i,p)-Math.sign(e.deltaY)*(!e.shiftKey&&(i===1||i===2||i===3)?10:1));send()}};
+window.onkeydown=e=>{
+  if(help.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  let i={Space:17,Escape:18,KeyL:16,KeyI:19,KeyB:6,KeyF:7,KeyP:8,KeyR:23}[e.code];
+  if(/^Digit[1-9]$/.test(e.code))i=23+Number(e.code[5]);
+  if(i!==undefined){e.preventDefault();press(i)}
+};
+window.addEventListener('pagehide',()=>{detach();p.run=0;send(18)});
+</script></body></html>
