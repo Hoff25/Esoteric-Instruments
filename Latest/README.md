@@ -1,6 +1,8 @@
 # Esoteric Instruments · Latest devices
 
-[**Download all 17 builds in one ZIP**](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/Esoteric-Instruments-Devices.zip) · [Source and licences](../Source) · [Older versions](../README.md)
+[**21 December bundle · 17 builds**](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/Esoteric-Instruments-Devices.zip) · [Source and licences](../Source) · [Older versions](../README.md)
+
+**[Download Friction and Granite](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Friction-and-Granite.zip)** · Includes both new browser players, listening examples and source. These two players are separate from the 21 December bundle.
 
 Extract the ZIP first. Start at low volume. For individual downloads, choose a version below.
 
@@ -13,6 +15,8 @@ Extract the ZIP first. Start at low volume. For individual downloads, choose a v
 | EMX Study | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/EMX-Study-0.1.0-Standalone.zip) | — | 
 | Esoteric Step 0 | [0.0.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Esoteric-Step-0-0.0.1-VST3.zip) | [0.0.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Esoteric-Step-0-0.0.1-Standalone.zip) | — | 
 | Feedback Matrix | — | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Feedback-Matrix-0.1.1-Standalone.zip) | — | 
+| Friction | — | — | [r3a](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Friction-r3a.html) |
+| Granite | — | — | [r3](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Granite-r3.html) |
 | MUTANT | — | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/MUTANT-0.1.1-Standalone.zip) | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/MUTANT-0.1.1.html) |
 | Percussion Lab | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Percussion-Lab-0.4.1-VST3.zip) | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Percussion-Lab-0.4.1-Standalone.zip) | — | 
 | RIFT | — | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/RIFT-0.1.0.html) | 
@@ -20,6 +24,8 @@ Extract the ZIP first. Start at low volume. For individual downloads, choose a v
 | Virtualtribe | — | [0.4.0 Prototype](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Virtualtribe-0.4.0-Prototype-Standalone.zip) | [0.3.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Virtualtribe-0.3.1.html) | 
 
 ### Quick start
+
+- **[Friction and Granite](../Source/Friction-and-Granite)** · Drag the pad to play. Turn the wheel to blend materials. Press 2 in Friction for Rubber. In Granite, move up from air through stone to bass.
 
 - **Anarchist** · Open Anarchist.exe at low volume. Press PWR to hear the drone and Esc to mute. [Source and build notes](../Source/Anarchist-0.3.1) are included. The original project specifies no licence.
 

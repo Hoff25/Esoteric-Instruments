@@ -1,0 +1,137 @@
+{
+  "rate": 32000,
+  "clips": [
+    {
+      "file": "rock_scrape_rough_loop1.wav",
+      "rate": 44100,
+      "sourceSHA256": "7a89827706fdd63093aec119b10fbeea7d596eb006b12b17108cc11a11360f55",
+      "startFrame": 0,
+      "endFrame": 148036,
+      "startMs": 0.0,
+      "endMs": 3356.83,
+      "length": 102939,
+      "overlap": 4480,
+      "trebleGainDB": null
+    },
+    {
+      "file": "concrete_block_scrape_rough_loop1.wav",
+      "rate": 22050,
+      "sourceSHA256": "12716a027ca9fce8b2ae4dd8abf579b86b03d49954504d3eb5c45caea1a8efe1",
+      "startFrame": 0,
+      "endFrame": 47871,
+      "startMs": 0.0,
+      "endMs": 2171.02,
+      "length": 64993,
+      "overlap": 4480,
+      "trebleGainDB": null
+    },
+    {
+      "file": "concrete_scrape_smooth_loop1.wav",
+      "rate": 44100,
+      "sourceSHA256": "2cd28ae1e27717e0eb8cc5a3f54ed494fee88a0149695c8cb86abeb09cc42274",
+      "startFrame": 0,
+      "endFrame": 202825,
+      "startMs": 0.0,
+      "endMs": 4599.21,
+      "length": 142695,
+      "overlap": 4480,
+      "trebleGainDB": null
+    },
+    {
+      "file": "city_skybeam1.wav",
+      "rate": 22050,
+      "sourceSHA256": "1be6367349f8517aff8f15c7ed21fc7d7d7fd396feeebc51df8defed4b4a7c0a",
+      "startFrame": 0,
+      "endFrame": 113088,
+      "startMs": 0.0,
+      "endMs": 5128.71,
+      "length": 159639,
+      "overlap": 4480,
+      "trebleGainDB": null
+    },
+    {
+      "file": "city_skypass1.wav",
+      "rate": 22050,
+      "sourceSHA256": "7ce81979f3cc5362cd7545cc4ee8ed27f5c5dec22cb40d0a75610accde5d5f4a",
+      "startFrame": 0,
+      "endFrame": 105688,
+      "startMs": 0.0,
+      "endMs": 4793.11,
+      "length": 148900,
+      "overlap": 4480,
+      "trebleGainDB": null
+    },
+    {
+      "file": "engine_rotor_loop1.wav",
+      "rate": 44100,
+      "sourceSHA256": "d5e1f1db5bcf1d5e084fbac0d9e9e43bcb1c81595a7827ea2778b7730a05643d",
+      "startFrame": 0,
+      "endFrame": 242757,
+      "startMs": 0.0,
+      "endMs": 5504.69,
+      "length": 171671,
+      "overlap": 4480,
+      "trebleGainDB": null
+    },
+    {
+      "file": "wega-hardcore-kick.wav",
+      "rate": 44100,
+      "sourceSHA256": "b6daa3b6c237ec87f81f2b01d5820cda17f72c68c9e5e197ab69aaede98d785b",
+      "startFrame": 5072,
+      "endFrame": 12304,
+      "startMs": 115.01,
+      "endMs": 279.0,
+      "length": 4376,
+      "overlap": 872,
+      "trebleGainDB": -26.0
+    },
+    {
+      "file": "hardcore-kick-grime.wav",
+      "rate": 44100,
+      "sourceSHA256": "d4ecda687ab4c3c55d19fda84ba893956078800f69d87397269b415986752cd3",
+      "startFrame": 8026,
+      "endFrame": 19448,
+      "startMs": 182.0,
+      "endMs": 441.0,
+      "length": 6873,
+      "overlap": 1416,
+      "trebleGainDB": -26.0
+    },
+    {
+      "file": "hardcore-kick-riot.wav",
+      "rate": 44100,
+      "sourceSHA256": "89ac49c3d6884832e5212f6010710fccf08fbd6ed27f5ac940ed1f62dd92dd6f",
+      "startFrame": 8291,
+      "endFrame": 22270,
+      "startMs": 188.0,
+      "endMs": 504.99,
+      "length": 8544,
+      "overlap": 1600,
+      "trebleGainDB": -26.0
+    },
+    {
+      "file": "uptempo-hardcore-kick-long_C_major.wav",
+      "rate": 44100,
+      "sourceSHA256": "9083808562c5f15e35223b22e3ce7d7f504928ec54c860d306a66c74564d6a80",
+      "startFrame": 7276,
+      "endFrame": 18654,
+      "startMs": 164.99,
+      "endMs": 422.99,
+      "length": 6785,
+      "overlap": 1472,
+      "trebleGainDB": -26.0
+    },
+    {
+      "file": "up-uptempo-kick-hardcore-3.wav",
+      "rate": 44100,
+      "sourceSHA256": "d030e1968fcaa53be4b4fe084de1e553f693aa7044670f92864a97044136ffa6",
+      "startFrame": 6703,
+      "endFrame": 14024,
+      "startMs": 152.0,
+      "endMs": 318.0,
+      "length": 4401,
+      "overlap": 912,
+      "trebleGainDB": -26.0
+    }
+  ]
+}

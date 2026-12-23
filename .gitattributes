@@ -6,3 +6,8 @@
 /Source/MUTANT-0.1.1/** -text
 /Source/MUTANT-0.1.1/data/*.pcm binary
 /Latest/Browser/MUTANT-0.1.1.html -text
+
+/Source/Friction-and-Granite/** -text
+/Latest/Browser/Friction-r3a.html -text
+/Latest/Browser/Granite-r3.html -text
+/Downloads/Friction-and-Granite.zip binary

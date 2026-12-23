@@ -1,6 +1,8 @@
 # Esoteric Instruments
 
-**[Latest devices by format](Latest)** · Windows VST3, standalone apps and offline browser players. [Download the three folders together](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/Esoteric-Instruments-Devices.zip).
+**[Latest devices by format](Latest)** · Windows VST3, standalone apps and offline browser players. [Download the 21 December collection](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/Esoteric-Instruments-Devices.zip).
+
+**[Download Friction and Granite](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Friction-and-Granite.zip)** · Two offline browser instruments. [Playing notes, audio examples and source](Source/Friction-and-Granite)
 
 Eleven instruments and effects for Windows x64. This archive contains 33 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
 
@@ -60,4 +62,4 @@ Eleven instruments and effects for Windows x64. This archive contains 33 standal
 
 ## Source and licences
 
-[Anarchist](https://github.com/Cult-of-23/Anarchist) is included as supplied. Its repository specifies no licence. MUTANT adapts GMØ and MSG by Ross Fish / Møffenzeef Mødular under their [CC BY-NC-SA designation](Source/MUTANT-0.1.1/CREDITS.md). The remaining applications are distributed under [AGPL version 3 only](Licenses/AGPL-3.0.md). Individual components retain their own licences, including MIT where marked. See [third-party notices](Licenses), the [JUCE source archive](Source/JUCE-9.0.6.zip) and [build instructions](BUILD.md). The source snapshots omit development history and private records. On 21 December 2026 identifying details were removed from test comments. The program binaries are unchanged.
+[Anarchist](https://github.com/Cult-of-23/Anarchist) is included as supplied. Its repository specifies no licence. MUTANT adapts GMØ and MSG by Ross Fish / Møffenzeef Mødular under their [CC BY-NC-SA designation](Source/MUTANT-0.1.1/CREDITS.md). Friction and Granite include [third-party recordings](Source/Friction-and-Granite#credits) outside the software licence. The remaining applications are distributed under [AGPL version 3 only](Licenses/AGPL-3.0.md). Individual components retain their own licences, including MIT where marked. See [third-party notices](Licenses), the [JUCE source archive](Source/JUCE-9.0.6.zip) and [build instructions](BUILD.md). The source snapshots omit development history and private records. On 21 December 2026 identifying details were removed from test comments. The program binaries are unchanged.

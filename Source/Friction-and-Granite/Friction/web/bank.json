@@ -1,0 +1,35 @@
+{
+  "rate": 32000,
+  "clips": [
+    {
+      "name": "stretch",
+      "file": "freesound_community-rubber-stetch-17835.mp3",
+      "rate": 24000,
+      "sourceSHA256": "14e66f3079e3b283d65caf1847df38f45e7582818c4922de87a10857ffe544ff",
+      "startFrame": 1320960,
+      "endFrame": 1378080,
+      "loopOverlapSec": 0.16,
+      "length": 71040
+    },
+    {
+      "name": "pull",
+      "file": "freesound_community-rubber-stetch-17835.mp3",
+      "rate": 24000,
+      "sourceSHA256": "14e66f3079e3b283d65caf1847df38f45e7582818c4922de87a10857ffe544ff",
+      "startFrame": 4365840,
+      "endFrame": 4433280,
+      "loopOverlapSec": 0.23,
+      "length": 82560
+    },
+    {
+      "name": "recoil",
+      "file": "freesound_community-rubber-stetch-17835.mp3",
+      "rate": 24000,
+      "sourceSHA256": "14e66f3079e3b283d65caf1847df38f45e7582818c4922de87a10857ffe544ff",
+      "startFrame": 1381440,
+      "endFrame": 1393680,
+      "loopOverlapSec": 0,
+      "length": 16320
+    }
+  ]
+}

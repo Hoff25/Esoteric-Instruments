@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Friction · Granite · Esoteric Instruments</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#ff9251;--ink:#f2ecdc;--fog:#b8bbb4;--phosphor:#a1e8c1;--mono:'Consolas','Courier New',monospace;font:15px/1.35 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#121414}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(12px,3vw,54px);background:radial-gradient(ellipse at 42% 16%,#303434 0,#1b1e1e 54%,#121414 90%);user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;outline:none}
+button{border:none;background:none;padding:0}
+button:focus-visible,input:focus-visible,#pad:focus-visible,.dial:focus-within .rotor{outline:2px solid #ffc28f;outline-offset:4px}
+button,input,#pad{-webkit-tap-highlight-color:transparent}
+svg{display:block;flex-shrink:0}
+.instrument{width:min(1076px,100%);position:relative;padding:28px 40px 23px;border:1px solid #0d0e0e;border-radius:20px;box-shadow:inset 0 2px 1px #ffffff42,inset 0 0 2px 2px #ffffff16,0 4px 0 #161717,0 7px 0 0 #0f1010,0 13px 15px #0006,0 42px 80px #0006;isolation:isolate;background:linear-gradient(123deg,#3b3e3f 0,#303234 48%,#292b2d)}
+.instrument:before{content:"";position:absolute;inset:1px;border-radius:inherit;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='137' height='137'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.075;pointer-events:none}
+.bolt{position:absolute;width:10px;height:10px;border-radius:100%;background:linear-gradient(115deg,#666,#343535 65%);box-shadow:0 1px 1px #fff3,0 -1px 1px #000,inset 0 0 0 1px #151717}
+.bolt:before{content:"";position:absolute;inset:4px 2px;background:#141516;transform:rotate(-44deg);box-shadow:0 1px 0 #fff2}
+.tl,.tr{top:14px}.bl,.br{bottom:14px}.tl,.bl{left:14px}.tr,.br{right:14px}.tr:before,.bl:before{transform:rotate(23deg)}
+header,.identity,.transport,.switch,.readout,.rail-title,.axis,.hints,.material-keys,.field-head,.controls,.dial{display:flex;align-items:center}
+header,.readout,.rail-title,.axis,.hints,.material-keys,.field-head,.controls{justify-content:space-between}
+header{margin-bottom:25px;gap:14px}
+.identity{gap:15px}
+.logo{width:63px;height:58px;color:var(--accent)}
+h1{font:900 39px/.96 'Arial Black','Segoe UI',sans-serif;letter-spacing:1.9px;margin:0;text-shadow:0 1px 1px #151616}
+.brand,.engraved,.switch,.hint-key,.axis,.y-axis,.value{font:700 11px/1.25 'Segoe UI',Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase}
+.brand{font-size:10px;letter-spacing:2.7px;color:var(--fog);margin:7px 0 0 2px}
+.transport{gap:12px}
+.switch{position:relative;height:41px;justify-content:center;gap:9px;border-radius:7px;padding:0 17px;font-size:12px;letter-spacing:1.3px;background:linear-gradient(#505355,#404345);box-shadow:0 3px 0 1px #191b1c,0 4px 3px 1px #0007,0 5px 1px #fff2,inset 0 1px 1px #ffffff54,inset 0 0 1px 1px #fff1;transition:background .12s}
+.switch:hover{filter:brightness(1.13)}
+.switch:active,.switch[aria-pressed=true]{top:2px;box-shadow:0 1px 0 1px #151618,inset 0 1px 2px #0006}
+.switch[aria-pressed=true]{background:#352c26;color:#ffad72}
+.switch i,.led{height:8px;width:8px;border-radius:100%;background:#242729;box-shadow:0 1px #fff3,inset 0 2px 2px #0007}
+.switch[aria-pressed=true] i,.led.play{background:var(--accent);box-shadow:0 0 10px #ff8c53b8}
+#stop{background:linear-gradient(#ffab70,#eb8144);color:#281c13}
+#stop i{border-radius:1px;width:10px;height:10px;background:#271c14;box-shadow:none}
+main{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(274px,1fr);gap:30px}
+.pad-area{display:flex;flex-direction:column;min-width:0}
+.field-head{margin-bottom:11px;gap:10px}
+.field-head .coords{font:12px var(--mono);letter-spacing:1px;color:#c1c6be}
+.window{border:6px solid #191c1c;border-radius:12px;background:#101b19;box-shadow:0 1px 2px #ffffff40,0 -1px 1px #0f1010,inset 0 2px 12px #0009;position:relative;overflow:hidden}
+#pad{flex:1;min-height:365px;touch-action:none;cursor:crosshair;outline-offset:2px}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.screen{background:radial-gradient(ellipse at 47% 60%,#1d3330,#101f1c 75%,#101a18)}
+.screen:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 20px #0006,inset 0 1px 3px #000a;background:repeating-linear-gradient(transparent 0 2px,#00000008 2px 3px)}
+.axis{margin-top:11px;letter-spacing:1.5px;color:#c2c5bd;font-size:10px;gap:14px}
+.axis .line{height:1px;background:#cfd8c140;flex:1}
+.axis b{font-size:11px;letter-spacing:2px;color:var(--ink)}
+aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.scope{margin-top:0}
+.readout{margin-bottom:11px}
+#state{display:flex;gap:8px;align-items:center;color:var(--phosphor);font:700 12px/1.2 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.led{width:7px;height:7px;background:#738a82;box-shadow:0 0 5px #93f4b52b}
+#scope{height:99px}
+.rail-title output,.value{font:12px var(--mono);letter-spacing:1px;color:#ffb37c}
+.track{position:relative;height:47px;margin:5px 0 2px;padding:0 8px;display:grid;align-items:center;isolation:isolate}
+.track:before{content:"";position:absolute;left:15px;right:15px;inset-block:4px;background:repeating-linear-gradient(90deg,#c1c2b473 0 1px,transparent 1px 5%);background-size:100% 100%;border-right:1px solid #babab455;mask:linear-gradient(black 0 12%,transparent 12% 88%,black 88% 100%);z-index:-1}
+.track:after{content:"";position:absolute;left:9px;right:9px;height:9px;background:#161818;border:1px solid #0f1111;border-radius:9px;box-shadow:inset 0 2px 3px #000,0 1px 1px #fff4;z-index:-1}
+#body{position:absolute;left:0;width:100%;margin:0;background:transparent;appearance:none;height:47px;touch-action:none;cursor:ew-resize}
+#body::-webkit-slider-thumb{appearance:none;width:32px;height:34px;background:linear-gradient(90deg,transparent 46%,#ff9354 46% 55%,transparent 55%),linear-gradient(#575a5c,#303234 40% 60%,#242728);box-shadow:inset 0 1px 1px #fff7,0 2px 3px #0009,0 0 0 1.5px #141616;border-radius:4px}
+#body::-moz-range-thumb{width:32px;height:34px;background:linear-gradient(90deg,#464949 45%,#ff9354 45% 55%,#464949 55%);border:1px solid black;border-radius:4px}
+.material-keys button{font-weight:600;font-size:14px;color:#c8cbc5;border-radius:3px;padding:3px 0;display:flex;align-items:center;gap:6px}
+.material-keys button.active,.material-keys button:hover{color:#ffb47f}
+.hint-key{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:4px;border:1px solid #8e918c88;letter-spacing:0;font:11px/1 var(--mono);padding:0 4px;box-shadow:0 1px 1px #0006}
+.active .hint-key{border-color:currentColor}
+.controls{padding:21px 0 0;border-top:1px solid #1f2223;box-shadow:inset 0 1px #ffffff1a;gap:4px}
+.dial{position:relative;flex-direction:column;gap:3px;width:31%}
+.dial-body{position:relative;width:min(100%,92px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.dial svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.rotor{width:67%;height:67%;background:radial-gradient(ellipse at 48% 32%,#55595a,#323535 67%,#212324 75%);box-shadow:0 0 0 1px #0d0e0e,0 3px 0 3px #131515,0 5px 6px 3px #0009,inset 0 2px 2px #ffffff58,inset 0 -2px 3px #181a1b;position:relative;border-radius:100%}
+.rotor:before{content:"";inset:4px;border-radius:100%;position:absolute;border:1px solid #ffffff0f;background:linear-gradient(138deg,#ffffff06,#0001)}
+.pointer{position:absolute;inset:0;transform:rotate(var(--angle))}
+.pointer:before{content:"";position:absolute;height:34%;width:4px;border-radius:2px;top:3%;left:calc(50% - 2px);background:#ff985b;box-shadow:0 0 3px #0008}
+.dial input{appearance:none;background:transparent;opacity:0;position:absolute;inset:0;touch-action:none;margin:0;width:100%;height:100%;cursor:ns-resize}
+.dial .engraved{margin-top:0;font-size:11px;letter-spacing:1.3px}
+.value{font-size:12px}
+.hints{border-top:1px solid #171a1a;box-shadow:inset 0 1px #ffffff1f;margin-top:24px;padding-top:18px;gap:20px;font-size:13px;color:#c5c8c0}
+.hints strong{font-weight:600;color:var(--ink)}
+.hints p{margin:0}
+.hints .keys{display:flex;gap:17px;align-items:center}
+.keys span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.keys .hint-key{font-style:normal;text-transform:none;font-weight:400}
+#error{background:#562718;border:1px solid #f08657;color:#ffdbc8;padding:10px;margin-top:14px;border-radius:5px}
+@media(min-width:1500px) and (min-height:930px){.instrument{width:min(1180px,100%)}#pad{min-height:430px}#scope{height:125px}.dial-body{width:98px}}
+@media(max-width:980px){.instrument{padding:26px 26px 22px}main{gap:21px}body{padding:16px}.keys span:nth-child(2){display:none}.switch{padding:0 13px}}
+@media(max-width:760px){.instrument{padding:22px 18px 20px;border-radius:14px}body{padding:12px}.logo{width:46px;height:46px}.identity{gap:10px}h1{font-size:29px;letter-spacing:1px}.brand{font-size:8px;letter-spacing:1.7px}.bolt{display:none}.transport{gap:8px}.switch{font-size:11px;height:36px;padding:0 11px;gap:6px}.hints{font-size:12px;margin-top:18px;padding-top:14px}.hints .keys{display:none}header{margin-bottom:21px}main{gap:17px;grid-template-columns:1fr minmax(228px,.68fr)}.field-head .coords{font-size:10px;letter-spacing:.3px}.engraved{letter-spacing:1px}.material-keys button{font-size:12px}.axis{gap:7px}}
+@media(max-width:640px){body{padding:7px;place-items:start center}.instrument{padding:15px 13px 13px}header{gap:8px;margin-bottom:17px}main{display:block}h1{font-size:23px}.logo{width:32px;height:38px}.brand{font-size:7px;letter-spacing:1.1px;margin:4px 0 0}.identity{gap:6px}.switch{height:33px;padding:0 9px;letter-spacing:.6px;gap:5px}.switch i,#stop i{width:7px;height:7px}#reset span{display:none}#pad{flex:none;height:clamp(216px,37svh,360px);min-height:216px}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:start;gap:14px 15px;margin-top:20px}#scope{height:70px}.readout,.field-head{margin-bottom:7px}.readout>.engraved{display:none}.controls{grid-column:span 2;justify-content:space-evenly;padding-top:9px}.dial{gap:1px}.dial-body{width:min(100%,82px)}.track,#body{height:37px}.track{margin:2px 0}.material-keys button{font-size:12px}.material-keys .hint-key{display:none}.rail-title output{font-size:10px;letter-spacing:.3px}.axis{margin-top:7px}.hints{margin-top:13px;padding-top:11px}.window{border-width:4px}.hints p{width:100%;text-align:center}.engraved,.dial .engraved{font-size:10px;letter-spacing:1px}}
+@media(max-width:380px){.instrument{padding-inline:10px}.logo{display:none}h1{font-size:21px}.brand{font-size:6px;letter-spacing:1.2px}.transport{gap:7px}.material-keys button{min-height:28px}.rail-title output{max-width:81px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.switch{font-size:10px;padding:0 7px}aside{gap:12px 10px}.rail-title output{font-size:9px}.material-keys button{font-size:11px}}
+.motion{display:flex;gap:10px}.motion button{height:31px;min-width:82px;justify-content:center;padding:0 10px}
+@media(max-width:640px){.hints{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+<div class="instrument">
+<i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+<header>
+  <div class="identity">
+    <svg aria-hidden="true" class="logo" viewBox="0 0 68 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <path d="M3 42 17 42Q22 42 24 33L29 12Q31 3 35 13L43 39Q45 44 48 36L55 19"/>
+      <path d="M4 51 18 51Q28 51 31 39L33 30 39 48Q45 61 53 46L61 25"/>
+      <path d="M9 60 18 60Q28 60 33 53M51 59Q57 56 60 48L66 32"/>
+    </svg>
+    <div><h1>FRICTION</h1><p class="brand">Granite edition</p></div>
+  </div>
+  <div class="transport">
+    <button id="hold" class="switch" aria-pressed="false" title="Sustain the current touch (H)"><i></i>Hold</button>
+    <button id="reset" class="switch" aria-label="Reset controls" title="Stop and restore the initial sound">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5M3 8a7.4 7.4 0 1 1 .8 6.2"/></svg><span>Reset</span>
+    </button>
+    <button id="stop" class="switch" title="Silence immediately (Esc)"><i></i>Stop</button>
+  </div>
+</header>
+<main>
+<section class="pad-area" aria-label="Playing surface">
+  <div class="field-head"><span class="engraved">Pressure ↑</span><span class="coords" id="coords"></span></div>
+  <div class="window screen" id="pad" tabindex="0" role="group" aria-label="Play friction. Drag horizontally for speed and up for pressure. Use the arrow keys to move and space to sound.">
+    <canvas id="terrain"></canvas><canvas id="cursor"></canvas>
+  </div>
+  <div class="axis"><span>Slow</span><div class="line"></div><b>Speed</b><div class="line"></div><span>Fast</span></div>
+</section>
+<aside aria-label="Tone controls">
+  <div class="scope">
+    <div class="readout"><span class="engraved">Output</span><div id="state" role="status"><i class="led"></i><span id="mode">Ready</span></div></div>
+    <div id="scope" class="window screen"><canvas id="wave" aria-label="Live output waveform"></canvas></div>
+  </div>
+  <section class="morph">
+    <div class="rail-title"><label for="body" class="engraved">Material</label><output id="materialName" for="body">Rock</output></div>
+    <div class="track"><input type="range" min="0" max="1000" step="1" value="0" id="body" aria-label="Material from rock through block to smooth concrete"></div>
+    <div class="material-keys">
+      <button data-pos="0"><span class="hint-key">1</span>Rock</button>
+      <button data-pos="500"><span class="hint-key">2</span>Block</button>
+      <button data-pos="1000"><span class="hint-key">3</span>Smooth</button>
+    </div>
+  </section>
+  <section class="controls" id="controls" aria-label="Sound controls"></section>
+</aside>
+</main>
+<footer class="hints">
+  <p><strong>Drag up</strong> from air through stone to sub. Wheel blends materials.</p>
+  <div class="motion"><button class="switch" id="trace" aria-pressed="false" title="Record the next pad drag, up to 30 seconds.">Trace</button><button class="switch" id="loop" aria-pressed="false" title="Repeat your last trace or try the example.">Loop</button></div>
+</footer>
+<div id="error" role="alert" hidden></div>
+</div>
+<script>
+'use strict';
+const engineSource=@@WORKLET@@;
+@@ZONES@@
+const bank=(()=>{
+  const s=atob('@@PCM@@'),len=@@LEN@@,pcm=[];
+  let k=0;
+  for(const size of len){
+    const row=new Float32Array(size);
+    for(let n=0;n<size;n++){
+      const v=s.charCodeAt(k++)|(s.charCodeAt(k++)<<8);
+      row[n]=(v>=32768?v-65536:v)/32767;
+    }
+    pcm.push(row);
+  }
+  return {len,pcm};
+})();
+@@SCRIPT@@
+</script>
+</body>
+</html>

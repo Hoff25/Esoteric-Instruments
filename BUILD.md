@@ -1,5 +1,7 @@
 # Building a version
 
+For [Friction and Granite](Source/Friction-and-Granite#build), use Python 3.11 or later with the matching HTML in Latest/Browser. Both build offline.
+
 For Anarchist, follow its [Linux cross-build instructions](Source/Anarchist-0.3.1/README.md). It does not use JUCE.
 
 For MUTANT, follow the [Windows, browser and ATtiny85 instructions](Source/MUTANT-0.1.1/BUILD.md). Both players use the same source and sound bank. The browser build needs Python 3.
