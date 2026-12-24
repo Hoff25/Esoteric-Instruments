@@ -1,5 +1,7 @@
 # Building a version
 
+For [Interform 0.1.0](Source/Interform-0.1.0#build-from-source), use the included JUCE 9.0.6 archive and set JUCE_DIR to the extracted folder.
+
 For [Friction and Granite](Source/Friction-and-Granite#build), use Python 3.11 or later with the matching HTML in Latest/Browser. Both build offline.
 
 For Anarchist, follow its [Linux cross-build instructions](Source/Anarchist-0.3.1/README.md). It does not use JUCE.

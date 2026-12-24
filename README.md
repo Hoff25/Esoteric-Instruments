@@ -2,6 +2,8 @@
 
 **[Latest devices by format](Latest)** · Windows VST3, standalone apps and offline browser players. [Download the 21 December collection](https://github.com/Hoff25/Esoteric-Instruments/releases/download/devices-2026-12-21-r4/Esoteric-Instruments-Devices.zip).
 
+**[Download Interform 0.1.0 preview](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Interform-0.1.0-Windows-x64-preview.zip)** · Two-input spectral morphing for Windows x64, standalone and VST3. [Quick start and source](Source/Interform-0.1.0)
+
 **[Download Friction and Granite](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Friction-and-Granite.zip)** · Two offline browser instruments. [Playing notes, audio examples and source](Source/Friction-and-Granite)
 
 Eleven instruments and effects for Windows x64. This archive contains 33 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
@@ -31,6 +33,7 @@ Eleven instruments and effects for Windows x64. This archive contains 33 standal
 | Esoteric Step 0 | 0.0.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Esoteric-Step-0-0.0.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Esoteric-Step-0-0.0.1-VST3.zip) | [Code](Source/Esoteric-Step-0-0.0.1) |
 | Feedback Matrix | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Feedback-Matrix-0.1.0-Standalone.zip) | — | [Code](Source/Feedback-Matrix-0.1.0) |
 | Feedback Matrix | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Feedback-Matrix-0.1.1-Standalone.zip) | — | [Code](Source/Feedback-Matrix-0.1.1) |
+| Interform | 0.1.0 preview | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Interform-0.1.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Interform-0.1.0-VST3.zip) | [Code](Source/Interform-0.1.0) |
 | MUTANT | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/MUTANT-0.1.0-Standalone.zip) | — | [Code](Source/MUTANT-0.1.0) |
 | MUTANT | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/MUTANT-0.1.1-Standalone.zip) | — | [Code](Source/MUTANT-0.1.1) |
 | Percussion Lab | 0.0.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.0.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.0.1-VST3.zip) | [Code](Source/Percussion-Lab-0.0.1) |

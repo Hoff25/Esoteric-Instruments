@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.25)
+project(Interform VERSION 0.1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+set(JUCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../EsotericInstruments/external/JUCE" CACHE PATH "Local JUCE")
+add_subdirectory("${JUCE_DIR}" juce)
+if(MSVC)
+  add_compile_options(/bigobj /EHsc /utf-8 /MP3)
+endif()
+add_library(signalcore STATIC core/Engine.cpp)
+target_include_directories(signalcore PUBLIC core)
+juce_add_plugin(Interform COMPANY_NAME "Esoteric Instruments"
+ BUNDLE_ID "instruments.esoteric.interform"
+ PLUGIN_MANUFACTURER_CODE Esot PLUGIN_CODE If01
+ PRODUCT_NAME "Interform" IS_SYNTH FALSE NEEDS_MIDI_INPUT TRUE
+ NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
+ VST3_CATEGORIES Fx COPY_PLUGIN_AFTER_BUILD FALSE FORMATS VST3)
+target_sources(Interform PRIVATE app/Processor.cpp app/Editor.cpp)
+target_compile_definitions(Interform PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+ JUCE_ASIO=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_USE_WINRT_MIDI=0 JUCE_REPORT_APP_USAGE=0)
+target_link_libraries(Interform PRIVATE signalcore juce::juce_audio_utils)
+add_executable(Desk WIN32 app/Main.cpp)
+set_target_properties(Desk PROPERTIES OUTPUT_NAME "Interform")
+add_executable(AppTests tests/AppTests.cpp)
+foreach(t Desk AppTests)
+ target_include_directories(${t} PRIVATE app core $<TARGET_PROPERTY:Interform,INCLUDE_DIRECTORIES>)
+ target_compile_definitions(${t} PRIVATE $<TARGET_PROPERTY:Interform,COMPILE_DEFINITIONS>)
+ target_link_libraries(${t} PRIVATE Interform signalcore)
+endforeach()
+add_executable(Probe tests/Probe.cpp)
+target_compile_definitions(Probe PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_ASIO=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(Probe PRIVATE juce::juce_audio_processors)
+add_executable(CoreTests tests/CoreTests.cpp)
+target_link_libraries(CoreTests PRIVATE signalcore)
+include(CTest)
+add_test(NAME MorphCore COMMAND CoreTests)
+add_test(NAME MorphProcessor COMMAND AppTests)

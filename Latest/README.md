@@ -17,6 +17,7 @@ Extract the ZIP first. Start at low volume. For individual downloads, choose a v
 | Feedback Matrix | — | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Feedback-Matrix-0.1.1-Standalone.zip) | — | 
 | Friction | — | — | [r3a](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Friction-r3a.html) |
 | Granite | — | — | [r3](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Granite-r3.html) |
+| [Interform](../Source/Interform-0.1.0) | [0.1.0 preview](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Interform-0.1.0-VST3.zip) | [0.1.0 preview](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Interform-0.1.0-Standalone.zip) | — |
 | MUTANT | — | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/MUTANT-0.1.1-Standalone.zip) | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/MUTANT-0.1.1.html) |
 | Percussion Lab | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Percussion-Lab-0.4.1-VST3.zip) | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Percussion-Lab-0.4.1-Standalone.zip) | — | 
 | RIFT | — | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/RIFT-0.1.0.html) | 
