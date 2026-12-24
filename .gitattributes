@@ -11,9 +11,11 @@
 /Latest/Browser/Friction-r3a.html -text
 /Latest/Browser/Granite-r3.html -text
 /Downloads/Friction-and-Granite.zip binary
-/Source/Interform-0.1.0/** -text
-/Downloads/Interform*.zip binary
-/Latest/**/Interform*.zip binary
+/Source/Alchemist-0.1.0/** -text
+/Downloads/Alchemist*.zip binary
+/Latest/**/Alchemist*.zip binary
+/Source/Ritualist-0.1.0/** -text
+/Latest/**/Ritualist*.zip binary
 
 /Source/Mutantalist-0.4.0/** -text
 /Source/Mutantalist-0.4.0/data/*.wav binary

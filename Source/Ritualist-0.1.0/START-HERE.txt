@@ -1,0 +1,15 @@
+Ritualist 0.1.0 preview for Windows x64
+CULT OF 23 · Esoteric Instruments
+
+Extract the ZIP and open Ritualist.exe at low volume. This standalone preview is unsigned. Bring your own samples.
+
+1. Drop a mono or stereo WAV of up to eight seconds onto a row, or click + beside a pad. Drop up to eight files starting at the first row.
+2. Click steps to add hits. Shift-click for an accent. Drag to paint and right-drag to erase.
+3. Press Space to play or stop. Use 1 to 8 to audition pads. Press F1 for the guide.
+4. Save a .ritualist pattern and keep its WAVs in place. You can also open .stamp patterns. For older bank references put the original files in a Samples folder beside Ritualist.exe.
+5. Export WAV writes a 48 kHz stereo loop. Slicer is optional and not included.
+
+Source, build and test instructions
+https://github.com/Hoff25/Esoteric-Instruments/tree/main/Source/Ritualist-0.1.0
+
+Ritualist is distributed under the GNU Affero General Public License version 3 only, without warranty. See Licenses for the full text and third-party notices.

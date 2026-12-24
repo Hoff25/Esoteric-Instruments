@@ -4,11 +4,15 @@
 
 **[Download Mutantalist 0.4.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Mutantalist-0.4.0.zip)** · Sample slicer with twelve studies. [Offline HTML](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Mutantalist-0.4.0.html) · [Windows x64 VST3](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Mutantalist-0.4.0-VST3.zip) · [Standalone](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Mutantalist-0.4.0-Standalone.zip) · [Quick start and source](Source/Mutantalist-0.4.0)
 
-**[Download Interform 0.1.0 preview](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Interform-0.1.0-Windows-x64-preview.zip)** · Two-input spectral morphing for Windows x64, standalone and VST3. [Quick start and source](Source/Interform-0.1.0)
+**[Download Ritualist 0.1.0 preview](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Ritualist-0.1.0-Standalone.zip)** · Eight-pad standalone drum sequencer for Windows x64. Bring your own WAVs. [Quick start and source](Source/Ritualist-0.1.0)
+
+**[Download Alchemist 0.1.0 preview](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Alchemist-0.1.0-Windows-x64-preview.zip)** · Two-input spectral morphing for Windows x64, standalone and VST3. [Quick start and source](Source/Alchemist-0.1.0)
+
+CULT OF 23 · Esoteric Instruments. Stamp is now **Ritualist**. Interform is now **Alchemist**. Keep just one version of the morphing plug-in in your VST3 scan paths. [Migration notes](Source/Alchemist-0.1.0#moving-from-interform)
 
 **[Download Friction and Granite](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Friction-and-Granite.zip)** · Two offline browser instruments. [Playing notes, audio examples and source](Source/Friction-and-Granite)
 
-Eleven instruments and effects for Windows x64. This archive contains 33 standalone builds and 11 VST3 bundles, including early experiments. The programs are unsigned.
+The original Windows archive contains 33 standalone builds and 11 VST3 bundles across eleven instruments and effects. New previews are listed separately. The programs are unsigned.
 
 **Try a groove** · Download Tribalist 0.4.1 below, extract the ZIP, turn the volume down and open Tribalist.exe. Press Space to play and F1 for lessons. Animalist 0.4.1 uses the same keys for its voice experiments.
 
@@ -28,6 +32,7 @@ Eleven instruments and effects for Windows x64. This archive contains 33 standal
 | ACID CORE | 0.3.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.0-VST3.zip) | [Code](Source/ACID-CORE-0.3.0) |
 | ACID CORE | 0.3.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.1-VST3.zip) | [Code](Source/ACID-CORE-0.3.1) |
 | ACID CORE | 0.3.2 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.2-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/ACID-CORE-0.3.2-VST3.zip) | [Code](Source/ACID-CORE-0.3.2) |
+| Alchemist | 0.1.0 preview | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Alchemist-0.1.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Alchemist-0.1.0-VST3.zip) | [Code](Source/Alchemist-0.1.0) |
 | Anarchist | 0.3.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Anarchist-0.3.1-Standalone.zip) | — | [Code](Source/Anarchist-0.3.1) |
 | Animalist | 0.4.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Animalist-0.4.1-Standalone.zip) | — | [Code](Source/Animalist-0.4.1) |
 | Callsign | 0.0.1 Speech | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Callsign-0.0.1-Speech-Standalone.zip) | — | [Code](Source/Callsign-0.0.1-Speech) |
@@ -35,7 +40,6 @@ Eleven instruments and effects for Windows x64. This archive contains 33 standal
 | Esoteric Step 0 | 0.0.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Esoteric-Step-0-0.0.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Esoteric-Step-0-0.0.1-VST3.zip) | [Code](Source/Esoteric-Step-0-0.0.1) |
 | Feedback Matrix | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Feedback-Matrix-0.1.0-Standalone.zip) | — | [Code](Source/Feedback-Matrix-0.1.0) |
 | Feedback Matrix | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Feedback-Matrix-0.1.1-Standalone.zip) | — | [Code](Source/Feedback-Matrix-0.1.1) |
-| Interform | 0.1.0 preview | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Interform-0.1.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Interform-0.1.0-VST3.zip) | [Code](Source/Interform-0.1.0) |
 | Mutantalist | 0.4.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Mutantalist-0.4.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Mutantalist-0.4.0-VST3.zip) | [Code](Source/Mutantalist-0.4.0) |
 | MUTANT | 0.1.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/MUTANT-0.1.0-Standalone.zip) | — | [Code](Source/MUTANT-0.1.0) |
 | MUTANT | 0.1.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/MUTANT-0.1.1-Standalone.zip) | — | [Code](Source/MUTANT-0.1.1) |
@@ -49,6 +53,7 @@ Eleven instruments and effects for Windows x64. This archive contains 33 standal
 | Percussion Lab | 0.3.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.3.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.3.1-VST3.zip) | [Code](Source/Percussion-Lab-0.3.1) |
 | Percussion Lab | 0.4.0 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.4.0-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.4.0-VST3.zip) | [Code](Source/Percussion-Lab-0.4.0) |
 | Percussion Lab | 0.4.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.4.1-Standalone.zip) | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Percussion-Lab-0.4.1-VST3.zip) | [Code](Source/Percussion-Lab-0.4.1) |
+| Ritualist | 0.1.0 preview | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Ritualist-0.1.0-Standalone.zip) | — | [Code](Source/Ritualist-0.1.0) |
 | Tribalist | 0.4.0 Canopy | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Tribalist-0.4.0-Canopy-Standalone.zip) | — | [Code](Source/Tribalist-0.4.0-Canopy) |
 | Tribalist | 0.4.0 Streams | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Tribalist-0.4.0-Streams-Standalone.zip) | — | [Code](Source/Tribalist-0.4.0-Streams) |
 | Tribalist | 0.4.1 | [ZIP](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Windows/Tribalist-0.4.1-Standalone.zip) | — | [Code](Source/Tribalist-0.4.1) |

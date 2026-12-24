@@ -1,0 +1,13 @@
+Alchemist 0.1.0 preview for Windows x64
+CULT OF 23 · Esoteric Instruments
+Extract the ZIP first. The programs are unsigned.
+Standalone users can load two audio files, press Play both and drag the XY pad.
+VST3 users should keep the entire bundle together and feed B through the stereo sidechain.
+Live Bitwig and Ableton tests remain open. No installer is included.
+
+Alchemist replaces Interform and keeps its VST3 ID. Back up your sessions, keep only one of the two bundles in your plug-in scan paths and rescan. Existing .interform presets stay in the original Interform presets folder. Standalone sessions still use .ifsession.
+
+Source, build and test instructions
+https://github.com/Hoff25/Esoteric-Instruments/tree/main/Source/Alchemist-0.1.0
+
+Alchemist is distributed under the GNU Affero General Public License version 3 only, without warranty. See Licenses for the full text and third-party notices.

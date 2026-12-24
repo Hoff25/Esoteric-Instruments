@@ -1,6 +1,0 @@
-6dc60f614543bde7102628cd8198f659b1d1c27166ee84db2ccbc3fde6c740fb  ../../Downloads/Interform-0.1.0-Windows-x64-preview.zip
-1671b81c3f3b00fd6d1cca142af1b8d374931548d344cb395580337641a34913  ../../Latest/Stand Alone/Interform-0.1.0-Standalone.zip
-6a3eddc283be2b3b83068beccbdb1ba4008c097b7b3fec667a4dfca935e4edf6  ../../Latest/VST/Interform-0.1.0-VST3.zip
-f7f33ea41cd29aa9e089c0fdabd21202c328710684061aebbcf150ac75ac004e  Interform.exe
-6b4199c6d834bbae3736164d81547cf231db740d008df6aa048243ed462a2d4c  Interform.vst3/Contents/x86_64-win/Interform.vst3
-4827b3b930c493e50381da8d6aa468488db982fddbb6c12d3df292e6f77075a2  Interform.vst3/Contents/Resources/moduleinfo.json

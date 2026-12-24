@@ -1,0 +1,2 @@
+3aebb0b6d33c8f5663b8b9ac93d6d354381af4559844280ba4b225463f524e63  ../../Latest/Stand Alone/Ritualist-0.1.0-Standalone.zip
+c55ab6875425efae5110d78e72e885da413846f5b7cc92516dc2a1d607870fa0  Ritualist.exe

@@ -1,0 +1,6 @@
+34d1f557d1c829f98f32cf02c147b92fea358939f754ab74ca3ceb660c98629b  ../../Downloads/Alchemist-0.1.0-Windows-x64-preview.zip
+30608bc4d8867623ffd233168b883f015363bf5996cb9803973dd732df412fd6  ../../Latest/Stand Alone/Alchemist-0.1.0-Standalone.zip
+052a761f402f5bed933a3b39ec869fc09790108b24d7c62c89d840bb90bb5b30  ../../Latest/VST/Alchemist-0.1.0-VST3.zip
+13fe358b7a0a9199c2ccb88e2ec8b4e5f4b070d337d25404dbc22635b47decb0  Alchemist.exe
+e8fc79c26595a871fae905e3a471ee1ca5c413e0167342eeea603a293ad0db67  Alchemist.vst3/Contents/x86_64-win/Alchemist.vst3
+d0943f6ea414d2a3aa67b626aa7845ea586280cdd41ee2ddb5685e802600635d  Alchemist.vst3/Contents/Resources/moduleinfo.json
