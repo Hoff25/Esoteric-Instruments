@@ -14,3 +14,9 @@
 /Source/Interform-0.1.0/** -text
 /Downloads/Interform*.zip binary
 /Latest/**/Interform*.zip binary
+
+/Source/Mutantalist-0.4.0/** -text
+/Source/Mutantalist-0.4.0/data/*.wav binary
+/Latest/Browser/Mutantalist-0.4.0.html -text
+/Latest/**/Mutantalist*.zip binary
+/Downloads/Mutantalist*.zip binary

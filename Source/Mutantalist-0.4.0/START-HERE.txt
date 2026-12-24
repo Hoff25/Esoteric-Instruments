@@ -1,0 +1,32 @@
+MUTANTALIST 0.4.0
+Esoteric Devices by Cult of 23
+
+Start at low volume. You only need the format you want to use.
+
+BROWSER
+Download the HTML file and open it locally in desktop Chrome or Edge.
+The player and all twelve examples are inside the file. No server needed.
+
+WINDOWS x64
+Extract the ZIP before opening Mutantalist-0.4.0.exe. It runs on its own.
+
+VST3 FOR WINDOWS x64
+Extract the ZIP. Keep the entire Mutantalist.vst3 folder together in a
+VST3 location your host scans. Rescan and load Mutantalist on an instrument
+track. Play a note to trigger the selected region. On MIDI channel 10,
+notes 36 to 67 address slices 1 to 32. Releasing the last note stops playback.
+For a continuous loop, use Free and Start. MIDI and Start follow the host
+transport. Pulse uses channel one of the optional Pulse input.
+
+FIRST CUT
+1. Open Examples and click a study. Sample Select changes the material
+   while keeping the current effects. Stop ends the sound and its echoes.
+2. Open Slicer and click Cut Study to edit a copy. Or use Load WAV.
+3. Choose 8 for eight parts. Click a region to play it. Double-click to
+   split, drag a marker to move it and right-click to join. Scroll over a
+   marker to nudge it. Hold Shift to step one frame at a time.
+4. Drag either end of the upper waveform to trim. Save Cut writes a dry
+   stereo WAV. The VST3 stores the working audio and edits with the project.
+   In the browser or standalone, save before quitting or replacing the clip.
+
+Open ? for more controls. Keep the credits and licence notices with the device.

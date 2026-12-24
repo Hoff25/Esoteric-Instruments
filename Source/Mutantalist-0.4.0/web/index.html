@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutantalist 0.4.0 · Cult of 23</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#141612;color:#eeede2;font:15px/1.45 Arial,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 30%,#3a3e34,#121411 74%)}
+main{width:min(100vw,1320px,calc((100dvh - 34px)*1.36125));min-width:320px}
+canvas{display:block;width:100%;height:auto;touch-action:none;box-shadow:0 12px 35px #0008;outline:none;border-radius:4px}
+canvas:focus-visible{outline:2px solid #c1fb9c}body.drop canvas{outline:3px solid #fa5621}
+footer{display:flex;align-items:center;gap:12px;padding:4px 12px 2px;color:#cfd5c6;font:12px/1.5 Consolas,monospace}
+#notice{flex:1}button,select{font:inherit;background:#edf1df;border:0;color:#22281d;padding:7px 12px;border-radius:3px;cursor:pointer}
+footer button{padding:3px 4px;color:#c1fb9c;background:none}button:hover{color:#fa5621}a{color:#c1fb9c}
+dialog{background:#20281f;color:#f2f1e5;border:1px solid #7d8f78;border-radius:9px;padding:22px 28px;width:min(560px,96vw);max-height:90vh}
+dialog::backdrop{background:#090c09ba}h2{font-size:20px;margin-top:0}b{color:#c1fb9c}#close{float:right}pre{white-space:pre-wrap;font:13px/1.5 Consolas,monospace}
+[hidden]{display:none!important}
+</style>
+<main><canvas tabindex="0" role="application" aria-label="Mutantalist sample slicer. Press I for help, F1 through F12 for examples, Space to trigger and Escape to stop." width="1040" height="764"></canvas>
+<footer><span id="notice" role="status">Loading the offline instrument…</span><button id="guide">Guide</button><button id="about">Credits</button></footer></main>
+<input type="file" id="file" hidden accept=".wav,audio/wav,audio/x-wav">
+<dialog><form method="dialog"><button id="close" value="cancel">Close</button><section id="help">
+<h2>Mutantalist · Quick start</h2>
+<p>Start with the volume low. Press <b>Space</b> to play the selected sample, <b>L</b> for Loop and <b>Esc</b> to stop. <b>Examples</b> and F1–F12 recall complete sounds. The Sample Select dial keeps your edits while switching material.</p>
+<p><b>Slicer</b> → <b>Cut Study</b> makes a working copy. You can also drop a WAV onto the panel. The player reads mono or stereo WAV up to three minutes. File cues take priority over automatic cuts. My Sample recalls your last edit after browsing studies.</p>
+<p>Click a slice or press 1–9 to play it. Double-click to split. Drag a marker, scroll to nudge it, or right-click to join. Hold Shift to move by one frame. Drag either end in the upper display to trim. <b>Save Cut</b> exports the dry selection as a 48 kHz stereo WAV. Save before replacing a sample or closing the page.</p>
+<p>Drag dials vertically, scroll or double-click to reset. Shift makes fine changes. <b>Voice</b> controls bass, ring modulation and level. K strikes the synthesized kick. <b>Delay + Grain</b> shapes stereo echoes and grains. <b>FX A/B</b> runs two effects in series. <b>LFO</b> animates the four Play controls independently.</p>
+<p>Free runs locally. To follow external timing, choose MIDI or Pulse, press Start and grant access to the chosen input. Pulse reads channel one. External timing depends on browser and device permissions.</p>
+</section>
+<section id="licenses" hidden><h2>Credits and use</h2><pre>@@CREDITS@@</pre></section>
+<section id="devices" hidden><h2 id="pickTitle">Choose input</h2><select aria-label="Clock input"></select> <button value="ok">Connect</button></section>
+</form></dialog>
+<script>
+'use strict';
+const assets={bank:'@@BANK@@',ui:'@@UI@@',dsp:'@@DSP@@',worklet:@@WORKLET@@,pcmOffset:@@PCM@@};
+@@PAGE@@
+</script></html>

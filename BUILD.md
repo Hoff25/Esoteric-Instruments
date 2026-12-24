@@ -1,5 +1,7 @@
 # Building a version
 
+For [Mutantalist 0.4.0](Source/Mutantalist-0.4.0#build-from-source), use the C++17 Windows scripts, the VST3 interface headers or the WebAssembly build. The three editions share the same 48 kHz bank.
+
 For [Interform 0.1.0](Source/Interform-0.1.0#build-from-source), use the included JUCE 9.0.6 archive and set JUCE_DIR to the extracted folder.
 
 For [Friction and Granite](Source/Friction-and-Granite#build), use Python 3.11 or later with the matching HTML in Latest/Browser. Both build offline.

@@ -18,6 +18,7 @@ Extract the ZIP first. Start at low volume. For individual downloads, choose a v
 | Friction | — | — | [r3a](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Friction-r3a.html) |
 | Granite | — | — | [r3](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Granite-r3.html) |
 | [Interform](../Source/Interform-0.1.0) | [0.1.0 preview](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Interform-0.1.0-VST3.zip) | [0.1.0 preview](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Interform-0.1.0-Standalone.zip) | — |
+| [Mutantalist](../Source/Mutantalist-0.4.0) | [0.4.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Mutantalist-0.4.0-VST3.zip) | [0.4.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Mutantalist-0.4.0-Standalone.zip) | [0.4.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Mutantalist-0.4.0.html) |
 | MUTANT | — | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/MUTANT-0.1.1-Standalone.zip) | [0.1.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/MUTANT-0.1.1.html) |
 | Percussion Lab | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/VST/Percussion-Lab-0.4.1-VST3.zip) | [0.4.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Percussion-Lab-0.4.1-Standalone.zip) | — | 
 | RIFT | — | — | [0.1.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/RIFT-0.1.0.html) | 
@@ -25,6 +26,8 @@ Extract the ZIP first. Start at low volume. For individual downloads, choose a v
 | Virtualtribe | — | [0.4.0 Prototype](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Stand%20Alone/Virtualtribe-0.4.0-Prototype-Standalone.zip) | [0.3.1](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Latest/Browser/Virtualtribe-0.3.1.html) | 
 
 ### Quick start
+
+- **[Mutantalist 0.4.0](https://github.com/Hoff25/Esoteric-Instruments/raw/refs/heads/main/Downloads/Mutantalist-0.4.0.zip)** · Choose a study in Examples, open Slicer, then press Cut Study. Click a region to play, double-click to split and drag a marker to move it. [Credits and noncommercial terms](../Source/Mutantalist-0.4.0/CREDITS.md)
 
 - **[Friction and Granite](../Source/Friction-and-Granite)** · Drag the pad to play. Turn the wheel to blend materials. Press 2 in Friction for Rubber. In Granite, move up from air through stone to bass.
 
